@@ -145,6 +145,60 @@ body.incog .num,body.incog .line .v,body.incog .bal,body.incog .sum b,body.incog
 .wc a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
 .wc a svg{width:1rem;height:1rem;flex:none}
 .wc .nolink{min-height:2.75rem;padding:0 .875rem;border-top:1px solid var(--line);display:flex;align-items:center;font-size:.875rem;color:var(--mute)}
+/* priority & repeat */
+.task.p-high{box-shadow:inset .25rem 0 0 var(--acc)}
+.task.p-med{box-shadow:inset .25rem 0 0 #e8a33d}
+.task.p-low{box-shadow:inset .25rem 0 0 var(--pri)}
+.tags{display:flex;flex-wrap:wrap;gap:.375rem;margin-top:.375rem}
+.tags .tag{margin-top:0}
+.tag.ph{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}
+.tag.pm{background:color-mix(in srgb,#e8a33d 18%,transparent);color:#b5761a}
+.tag.pl{background:color-mix(in srgb,var(--pri) 14%,transparent);color:var(--pri)}
+.tag.rp{background:var(--bg);color:var(--mute);display:inline-flex;align-items:center;gap:.25rem}
+.tag.rp svg{width:.75rem;height:.75rem}
+.chips{display:flex;gap:.375rem;flex-wrap:wrap;margin:0 0 .5rem}
+.chips button{min-height:2.125rem;padding:0 .75rem;border-radius:99px;background:var(--card);color:var(--mute);font-size:.875rem;font-weight:600}
+.chips button.on{background:var(--ink);color:var(--bg)}
+/* goals */
+.gc{background:var(--card);border-radius:1rem;overflow:hidden}
+.gc .gb{display:block;width:100%;text-align:left;padding:.875rem 1rem .625rem}
+.gc .gb>b{font-size:1.125rem;display:block}
+.gc .meta{font-size:.8125rem;color:var(--mute)}
+.gc .meta.late{color:var(--acc);font-weight:600}
+.pbar{height:.625rem;border-radius:99px;background:var(--line);overflow:hidden;margin:.625rem 0 .375rem}
+.pbar span{display:block;height:100%;background:#0f8b8d;border-radius:99px}
+.gc.done .pbar span{background:var(--inc)}
+.gc .amts{display:flex;justify-content:space-between;gap:.5rem;font-variant-numeric:tabular-nums;font-size:.9375rem;flex-wrap:wrap}
+.gc .amts b{display:inline;font-size:inherit}
+.gc .need{font-size:.875rem;margin-top:.375rem}
+.gc .gact{display:flex;border-top:1px solid var(--line)}
+.gc .gact button{flex:1;min-height:2.75rem;font-weight:600;font-size:.9375rem;color:#0f8b8d}
+.hist{display:flex;flex-direction:column;gap:.375rem}
+.hist div{display:flex;align-items:center;gap:.5rem;background:var(--card);border-radius:.75rem;padding:.25rem .25rem .25rem .75rem;font-size:.9375rem}
+.hist div span{flex:1}
+.hist .v{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.hist button{width:2.5rem;height:2.5rem;border-radius:.625rem;color:var(--mute);font-size:1.25rem}
+/* PIN lock */
+#lock{position:fixed;inset:0;z-index:45;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:calc(1rem + var(--safe-t)) 1.5rem calc(1rem + var(--safe-b))}
+.lk{width:100%;max-width:20rem;display:flex;flex-direction:column;align-items:center;text-align:center}
+.lkic{width:3.5rem;height:3.5rem;border-radius:1rem;background:var(--card);display:grid;place-items:center;color:var(--pri)}
+.lkic svg{width:1.75rem;height:1.75rem}
+.lk h2{display:block;font-size:1.375rem;margin:1rem 0 .25rem}
+.lk p{margin:0;min-height:2.6em;color:var(--mute);font-size:.9375rem}
+.lk p.err{color:var(--acc);font-weight:600}
+.dots{display:flex;gap:1rem;margin:1.25rem 0 1.5rem}
+.dots i{width:.875rem;height:.875rem;border-radius:50%;border:.125rem solid var(--mute)}
+.dots i.on{background:var(--ink);border-color:var(--ink)}
+.dots.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-.5rem)}40%,80%{transform:translateX(.5rem)}}
+.pad{display:grid;grid-template-columns:repeat(3,4.5rem);gap:.875rem 1.5rem}
+.pad button{width:4.5rem;height:4.5rem;border-radius:50%;background:var(--card);font-size:1.75rem;font-weight:500}
+.pad button:active{background:var(--line)}
+.pad button.blank{background:none}
+.pad button.del{background:none;display:grid;place-items:center}
+.pad button.del svg{width:1.75rem;height:1.75rem}
+.pad button:disabled{opacity:.35}
+.lklink{margin-top:1.25rem;min-height:2.75rem;padding:0 1rem;color:var(--pri);font-weight:600}
 /* notes */
 .search{width:100%;min-height:2.75rem;border-radius:.75rem;border:0;background:var(--card);padding:0 .875rem;font-size:1rem}
 .note{display:block;width:100%;text-align:left}
@@ -187,6 +241,23 @@ textarea.f{min-height:6.875rem;resize:vertical}
 </style>
 </head>
 <body>
+<div id="lock" hidden>
+  <div class="lk">
+    <div class="lkic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+    <h2 id="lkTitle">Enter PIN</h2>
+    <p id="lkSub"></p>
+    <div class="dots" id="lkDots"><i></i><i></i><i></i><i></i></div>
+    <div class="pad" id="lkPad">
+      <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+      <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+      <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+      <button class="blank" tabindex="-1" aria-hidden="true"></button><button data-k="0">0</button>
+      <button class="del" data-k="del" aria-label="Delete"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5H9l-6 7 6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1zM12 9l6 6M18 9l-6 6"/></svg></button>
+    </div>
+    <button class="lklink" id="lkAlt"></button>
+  </div>
+</div>
+
 <div id="splash" role="img" aria-label="A budget is not a limit on your freedom, it is a tool that gives you freedom.">
   <div class="foot"><button id="go">Get started <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
 </div>
@@ -209,8 +280,9 @@ textarea.f{min-height:6.875rem;resize:vertical}
   <div class="menu">
     <button class="mi" data-go="tasks"><span class="ti" style="background:#2457d6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M8 13l3 3 5-6"/></svg></span><span class="tx"><b>To Do Tasks</b><span id="sumTasks"></span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="mi" data-go="cash"><span class="ti" style="background:#1f8a5b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="13" rx="3"/><path d="M2.5 10h19M16 15h2"/></svg></span><span class="tx"><b>Cashflow</b><span id="sumCash"></span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
-    <button class="mi" data-go="notes"><span class="ti" style="background:#e5484d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h3"/></svg></span><span class="tx"><b>Notes</b><span id="sumNotes"></span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="mi" data-go="goals"><span class="ti" style="background:#0f8b8d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span><span class="tx"><b>Goals</b><span id="sumGoals"></span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="mi" data-go="wish"><span class="ti" style="background:#d9822b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-1.5-3-6-4-6-1.5S9.5 8 12 8zm0 0c1.5-3 6-4 6-1.5S14.5 8 12 8z"/></svg></span><span class="tx"><b>Wishlist</b><span id="sumWish"></span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="mi" data-go="notes"><span class="ti" style="background:#e5484d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h3"/></svg></span><span class="tx"><b>Notes</b><span id="sumNotes"></span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
 </section>
 
@@ -230,6 +302,7 @@ textarea.f{min-height:6.875rem;resize:vertical}
   </div>
   <div class="pane" id="listPane">
     <div class="seg sub" id="doneSeg"><button data-v="planned" class="on">Planned</button><button data-v="done">Completed</button></div>
+    <div class="chips" id="prioChips"><button data-f="all" class="on">All</button><button data-f="high">High</button><button data-f="med">Medium</button><button data-f="low">Low</button></div>
     <div class="list" id="taskList"></div>
   </div>
 </section>
@@ -288,6 +361,12 @@ textarea.f{min-height:6.875rem;resize:vertical}
   </div>
 </section>
 
+<!-- GOALS -->
+<section id="goals" class="view">
+  <p class="hint">Financial goals: how much you need, by when, and how much to put aside each month.</p>
+  <div class="list" id="goalList" style="margin-top:.75rem"></div>
+</section>
+
 <!-- WISHLIST -->
 <section id="wish" class="view">
   <div class="card wtot"><span class="mute small">Total for all wishes</span><b class="num" id="wTotal"></b><span class="mute small" id="wCount"></span></div>
@@ -309,7 +388,7 @@ textarea.f{min-height:6.875rem;resize:vertical}
 
 <script>
 {
-const APP_VERSION='2.4';
+const APP_VERSION='2.5';
 const KEY='organizer.v2',OLD='organizer.v1';
 const $=s=>document.querySelector(s);
 const $$=s=>document.querySelectorAll(s);
@@ -331,10 +410,10 @@ const fmUsd=v=>{const a=Math.abs(Math.round(v*100)/100);return (v<0?'−':'')+'$
 const num=s=>Math.round(parseFloat(String(s).replace(/\s/g,'').replace(',','.'))*100)/100;
 const USER_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
 
-let db={events:[],life:{income:[],fixed:[]},plan:[],notes:[],wish:[],savings:{start:0,tops:[]},profile:{first:'',last:'',goal:'',photo:''},settings:{font:120,theme:'system',incog:false}};
+let db={events:[],life:{income:[],fixed:[]},plan:[],notes:[],wish:[],goals:[],security:{},savings:{start:0,tops:[]},profile:{first:'',last:'',goal:'',photo:''},settings:{font:120,theme:'system',incog:false}};
 try{
   const raw=localStorage.getItem(KEY);
-  if(raw){const d=JSON.parse(raw);db=Object.assign(db,d);db.profile=Object.assign({first:'',last:'',goal:'',photo:''},d.profile);db.settings=Object.assign({font:120,theme:'system',incog:false},d.settings);db.savings=Object.assign({start:0,tops:[]},d.savings);if(!Array.isArray(db.wish))db.wish=[]}
+  if(raw){const d=JSON.parse(raw);db=Object.assign(db,d);db.profile=Object.assign({first:'',last:'',goal:'',photo:''},d.profile);db.settings=Object.assign({font:120,theme:'system',incog:false},d.settings);db.savings=Object.assign({start:0,tops:[]},d.savings);if(!Array.isArray(db.wish))db.wish=[];if(!Array.isArray(db.goals))db.goals=[];if(!db.security)db.security={}}
   else{const o=localStorage.getItem(OLD);if(o){const d=JSON.parse(o);
     db.events=(d.events||[]).map(e=>Object.assign({done:false},e));db.notes=d.notes||[];
     db.plan=(d.tx||[]).filter(t=>t.type==='exp').map(t=>({id:t.id,month:t.date.slice(0,7),name:t.note||t.cat,amount:t.amount,cat:'Other',date:t.date}));}}
@@ -364,7 +443,7 @@ darkMQ.addEventListener&&darkMQ.addEventListener('change',applyLook);
 applyLook();
 
 /* ---------- splash ---------- */
-$('#go').addEventListener('click',()=>{$('#splash').classList.add('off');checkReminders(false)});
+$('#go').addEventListener('click',()=>{$('#splash').classList.add('off');if($('#lock').hidden)checkReminders(false)});
 
 /* ---------- sheet ---------- */
 let onClose=null;
@@ -373,11 +452,11 @@ function closeSheet(){if(onClose){const f=onClose;onClose=null;f()}$('#scrim').c
 $('#scrim').addEventListener('click',closeSheet);
 
 /* ---------- navigation (Home menu, hash-based so the iPhone back swipe works) ---------- */
-const TT={home:'Home',tasks:'To Do Tasks',cash:'Cashflow',notes:'Notes',wish:'Wishlist'};
+const TT={home:'Home',tasks:'To Do Tasks',cash:'Cashflow',notes:'Notes',wish:'Wishlist',goals:'Goals'};
 function show(v){
   if(!TT[v])v='home';view=v;
   $$('.view').forEach(s=>s.classList.toggle('on',s.id===v));
-  $('#ttl').textContent=TT[v];$('#backBtn').hidden=v==='home';$('#incBtn').hidden=!(v==='cash'||v==='wish');
+  $('#ttl').textContent=TT[v];$('#backBtn').hidden=v==='home';$('#incBtn').hidden=!(v==='cash'||v==='wish'||v==='goals');
   updFab();window.scrollTo(0,0);
   if(v==='home')renderHome();
 }
@@ -399,7 +478,7 @@ function seg(id,cb){$(id).addEventListener('click',e=>{const b=e.target.closest(
 seg('#taskSeg',b=>{taskPane=b.dataset.p;$$('#tasks .pane').forEach(p=>p.classList.toggle('on',p.id===taskPane));renderTasks()});
 seg('#doneSeg',b=>{doneView=b.dataset.v;renderTaskList()});
 seg('#cashSeg',b=>{cashPane=b.dataset.p;$$('#cash .pane').forEach(p=>p.classList.toggle('on',p.id===cashPane));updFab();renderCash()});
-$('#fab').addEventListener('click',()=>{if(view==='tasks')eventForm();else if(view==='cash'){cashPane==='savePane'?topForm():planForm()}else if(view==='notes')noteForm();else if(view==='wish')wishForm()});
+$('#fab').addEventListener('click',()=>{if(view==='tasks')eventForm();else if(view==='cash'){cashPane==='savePane'?topForm():planForm()}else if(view==='notes')noteForm();else if(view==='wish')wishForm();else if(view==='goals')goalForm()});
 
 /* ---------- HOME / PROFILE ---------- */
 function avaHtml(p){
@@ -417,6 +496,8 @@ function renderHome(){
   $('#sumTasks').textContent=pl.length?pl.length+' planned'+(late?' · '+late+' overdue':'')+(next?' · next: '+next.title:''):'No planned tasks';
   const k=mKey(new Date()),bal=sumOf(db.life.income)-sumOf(db.life.fixed)-sumOf(db.plan.filter(x=>x.month===k));
   $('#sumCash').innerHTML=(db.life.income.length||db.plan.length)?'This month: <span class="num">'+esc(fm(bal))+'</span> left':'Set up your income and expenses';
+  const gs=db.goals.filter(g=>goalSaved(g)<g.target).sort((a,b)=>(a.deadline||'9999').localeCompare(b.deadline||'9999'));
+  $('#sumGoals').innerHTML=db.goals.length?db.goals.length+(db.goals.length===1?' goal':' goals')+(gs.length?' · '+esc(gs[0].name)+' '+goalPct(gs[0])+'%':' · all reached'):'Set a goal and track your progress';
   $('#sumWish').innerHTML=db.wish.length?db.wish.length+(db.wish.length===1?' wish':' wishes')+' · <span class="num">'+esc(fm(sumOf(db.wish)))+'</span>':'Add the things you dream about';
   $('#sumNotes').textContent=db.notes.length?db.notes.length+(db.notes.length===1?' note':' notes'):'No notes yet';
 }
@@ -456,12 +537,40 @@ const dayLabel=s=>{const d=parseYmd(s);return WDL[d.getDay()]+', '+MONTHS[d.getM
 const shortDate=s=>{const d=parseYmd(s);return MON[d.getMonth()]+' '+d.getDate()};
 const evSort=(a,b)=>(a.date+(a.time||'00:00')).localeCompare(b.date+(b.time||'00:00'));
 const startMs=e=>{const d=parseYmd(e.date);if(e.time){const [h,m]=e.time.split(':').map(Number);d.setHours(h,m)}else d.setHours(23,59);return d.getTime()};
+const PRIO={none:'None',low:'Low',med:'Medium',high:'High'};
+const PRIO_CLS={high:'ph',med:'pm',low:'pl'};
+const REP={none:'Does not repeat',daily:'Every day',weekdays:'Every weekday (Mon–Fri)',weekly:'Every week',biweekly:'Every 2 weeks',monthly:'Every month',yearly:'Every year'};
+const REP_SHORT={daily:'Daily',weekdays:'Weekdays',weekly:'Weekly',biweekly:'Every 2 weeks',monthly:'Monthly',yearly:'Yearly'};
+const RP_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>';
+let prioF='all';
+function stepDate(e,ds){
+  const d=parseYmd(ds),r=e.repeat;
+  if(r==='daily')d.setDate(d.getDate()+1);
+  else if(r==='weekdays'){do{d.setDate(d.getDate()+1)}while(d.getDay()===0||d.getDay()===6)}
+  else if(r==='weekly')d.setDate(d.getDate()+7);
+  else if(r==='biweekly')d.setDate(d.getDate()+14);
+  else if(r==='monthly'||r==='yearly'){const a=e.anchor||d.getDate(),y=d.getFullYear()+(r==='yearly'?1:0),m=d.getMonth()+(r==='monthly'?1:0);
+    const dim=new Date(y,m+1,0).getDate();return ymd(new Date(y,m,Math.min(a,dim)))}
+  return ymd(d);
+}
+function nextDate(e){let n=stepDate(e,e.date);const t=today();let guard=0;while(n<t&&guard++<2000)n=stepDate(e,n);return n}
+function toggleDone(ev){
+  ev.done=!ev.done;ev.doneAt=ev.done?Date.now():0;
+  if(ev.done&&ev.repeat&&ev.repeat!=='none'){
+    const nd=nextDate(ev),n=Object.assign({},ev,{id:uid(),date:nd,done:false,doneAt:0,fired:false,nextId:''});
+    db.events.push(n);ev.nextId=n.id;save();renderTasks();toast('Done · next one on '+shortDate(nd));return;
+  }
+  if(!ev.done&&ev.nextId){const nx=db.events.find(x=>x.id===ev.nextId);if(nx&&!nx.done)db.events=db.events.filter(x=>x!==nx);ev.nextId=''}
+  save();renderTasks();toast(ev.done?'Moved to Completed':'Moved back to Planned');
+}
 const CHK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
 function taskItem(e,showDate){
   const late=!e.done&&startMs(e)<Date.now();
   const when=(showDate?shortDate(e.date)+(e.time?' · ':''):'')+(e.time||(showDate?'':'All day'));
-  return `<div class="card task${e.done?' done':''}"><button class="chk${e.done?' on':''}" data-chk="${esc(e.id)}" aria-label="${e.done?'Mark as not done':'Mark as done'}"><span>${CHK}</span></button>
-  <button class="b" data-ev="${esc(e.id)}"><b>${esc(e.title)}</b><span class="w${late?' late':''}">${esc(when)}${late?' · Overdue':''}</span>${e.note?`<div class="n">${esc(e.note)}</div>`:''}${e.remind!=='none'&&!e.done?`<span class="tag">${esc(REM[e.remind]||'')}</span>`:''}</button></div>`;
+  const pr=e.prio&&e.prio!=='none'?e.prio:'';
+  const tags=(pr&&!e.done?`<span class="tag ${PRIO_CLS[pr]}">${PRIO[pr]} priority</span>`:'')+(e.repeat&&e.repeat!=='none'&&!e.done?`<span class="tag rp">${RP_SVG}${esc(REP_SHORT[e.repeat]||'')}</span>`:'')+(e.remind!=='none'&&!e.done?`<span class="tag">${esc(REM[e.remind]||'')}</span>`:'');
+  return `<div class="card task${e.done?' done':''}${pr&&!e.done?' p-'+pr:''}"><button class="chk${e.done?' on':''}" data-chk="${esc(e.id)}" aria-label="${e.done?'Mark as not done':'Mark as done'}"><span>${CHK}</span></button>
+  <button class="b" data-ev="${esc(e.id)}"><b>${esc(e.title)}</b><span class="w${late?' late':''}">${esc(when)}${late?' · Overdue':''}</span>${e.note?`<div class="n">${esc(e.note)}</div>`:''}${tags?`<div class="tags">${tags}</div>`:''}</button></div>`;
 }
 function renderCal(){
   const y=calM.getFullYear(),m=calM.getMonth();
@@ -478,8 +587,10 @@ function renderCal(){
   $('#dayList').innerHTML=dl.length?dl.map(e=>taskItem(e,false)).join(''):'<div class="empty">Nothing planned. Tap “+” to add a task.</div>';
 }
 function renderTaskList(){
-  const pl=db.events.filter(e=>!e.done),dn=db.events.filter(e=>e.done);
-  $('#doneSeg [data-v=planned]').textContent='Planned ('+pl.length+')';
+  const all=db.events.filter(e=>!e.done),dn=db.events.filter(e=>e.done);
+  const pl=prioF==='all'?all:all.filter(e=>(e.prio||'none')===prioF);
+  $('#prioChips').hidden=doneView!=='planned';
+  $('#doneSeg [data-v=planned]').textContent='Planned ('+all.length+')';
   $('#doneSeg [data-v=done]').textContent='Completed ('+dn.length+')';
   let h='';
   if(doneView==='planned'){
@@ -487,7 +598,7 @@ function renderTaskList(){
     for(const e of pl){const g=e.date<t?'Overdue':e.date===t?'Today':dayLabel(e.date);
       if(g!==last){h+=`<div class="dhead">${esc(g)}</div>`;last=g}
       h+=taskItem(e,g==='Overdue')}
-    if(!pl.length)h='<div class="empty">No planned tasks. Add one with “+” or in the calendar.</div>';
+    if(!pl.length)h=prioF!=='all'&&all.length?'<div class="empty">No planned tasks with this priority.</div>':'<div class="empty">No planned tasks. Add one with “+” or in the calendar.</div>';
   }else{
     dn.sort((a,b)=>(b.doneAt||0)-(a.doneAt||0));
     h=dn.length?dn.map(e=>taskItem(e,true)).join(''):'<div class="empty">Tasks you tick off will appear here.</div>';
@@ -495,27 +606,32 @@ function renderTaskList(){
   $('#taskList').innerHTML=h;
 }
 function renderTasks(){renderCal();renderTaskList()}
+$('#prioChips').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;prioF=b.dataset.f;$$('#prioChips button').forEach(x=>x.classList.toggle('on',x===b));renderTaskList()});
 $('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){sel=b.dataset.d;renderCal()}});
 $('#mPrev').addEventListener('click',()=>{calM.setMonth(calM.getMonth()-1);renderCal()});
 $('#mNext').addEventListener('click',()=>{calM.setMonth(calM.getMonth()+1);renderCal()});
 $('#mToday').addEventListener('click',()=>{calM=new Date();calM.setDate(1);sel=today();renderCal()});
 $('#tasks').addEventListener('click',e=>{
   const c=e.target.closest('[data-chk]');
-  if(c){const ev=db.events.find(x=>x.id===c.dataset.chk);if(!ev)return;ev.done=!ev.done;ev.doneAt=ev.done?Date.now():0;save();renderTasks();toast(ev.done?'Moved to Completed':'Moved back to Planned');return}
+  if(c){const ev=db.events.find(x=>x.id===c.dataset.chk);if(ev)toggleDone(ev);return}
   const b=e.target.closest('[data-ev]');if(b)eventForm(db.events.find(x=>x.id===b.dataset.ev));
 });
 
 function eventForm(ev){
-  const e=ev||{id:'',title:'',date:sel,time:'',remind:'15',note:''};
+  const e=ev||{id:'',title:'',date:sel,time:'',remind:'15',note:'',prio:'none',repeat:'none'};
   openSheet(`<h3>${ev?'Task':'New task'}</h3>
   <label for="eT">Title</label><input class="f" id="eT" value="${esc(e.title)}" placeholder="e.g. Doctor appointment">
   <div class="two"><div><label for="eD">Date</label><input class="f" type="date" id="eD" value="${esc(e.date)}"></div>
   <div><label for="eH">Time</label><input class="f" type="time" id="eH" value="${esc(e.time)}"></div></div>
+  <label>Priority</label>${segHtml('ePr',[['none','None'],['low','Low'],['med','Medium'],['high','High']],e.prio||'none')}
+  <label for="eRp">Repeat</label><select class="f" id="eRp">${Object.entries(REP).map(([k,v])=>`<option value="${k}"${(e.repeat||'none')===k?' selected':''}>${v}</option>`).join('')}</select>
   <label for="eR">Reminder</label><select class="f" id="eR">${Object.entries(REM).map(([k,v])=>`<option value="${k}"${String(e.remind)===k?' selected':''}>${v}</option>`).join('')}</select>
   <label for="eN">Note</label><textarea class="f" id="eN" placeholder="Optional">${esc(e.note)}</textarea>
   <div class="acts"><button class="btn" id="eSave">Save</button><button class="btn ghost" id="eCancel">Cancel</button></div>
   ${ev?`<div class="acts"><button class="btn ghost" id="eIcs">Add to iPhone Calendar</button><button class="btn danger" id="eDel">Delete</button></div>
   <p class="mute small">“Add to iPhone Calendar” creates the event with a system reminder that fires even when this app is closed.</p>`:''}`);
+  let prio=e.prio||'none';
+  $('#ePr').onclick=x=>{const b=x.target.closest('button');if(!b)return;prio=b.dataset.v;$$('#ePr button').forEach(y=>y.classList.toggle('on',y===b))};
   $('#eCancel').onclick=closeSheet;
   $('#eSave').onclick=()=>{
     const title=$('#eT').value.trim(),date=$('#eD').value;
@@ -523,7 +639,8 @@ function eventForm(ev){
     if(!date){toast('Choose a date');return}
     const time=$('#eH').value;let remind=$('#eR').value;
     if(remind!=='none'&&!time&&remind!=='1440')remind='0';
-    const n={id:e.id||uid(),title,date,time,remind,note:$('#eN').value.trim(),fired:false,done:!!e.done,doneAt:e.doneAt||0};
+    const repeat=$('#eRp').value;
+    const n={id:e.id||uid(),title,date,time,remind,note:$('#eN').value.trim(),fired:false,done:!!e.done,doneAt:e.doneAt||0,prio,repeat,anchor:parseYmd(date).getDate(),nextId:e.nextId||''};
     if(ev)Object.assign(ev,n);else db.events.push(n);
     save();sel=date;const d=parseYmd(date);calM=new Date(d.getFullYear(),d.getMonth(),1);
     closeSheet();renderTasks();checkReminders(true);
@@ -574,6 +691,8 @@ function exportIcs(e){
   if(e.time){const t=e.time.replace(':','')+'00';const end=parseYmd(e.date);const [h,m]=e.time.split(':').map(Number);end.setHours(h,m+30);
     L.push('DTSTART:'+d+'T'+t,'DTEND:'+ymd(end).replace(/-/g,'')+'T'+pad(end.getHours())+pad(end.getMinutes())+'00')}
   else{const n=parseYmd(e.date);n.setDate(n.getDate()+1);L.push('DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+ymd(n).replace(/-/g,''))}
+  const RR={daily:'FREQ=DAILY',weekdays:'FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR',weekly:'FREQ=WEEKLY',biweekly:'FREQ=WEEKLY;INTERVAL=2',monthly:'FREQ=MONTHLY',yearly:'FREQ=YEARLY'};
+  if(e.repeat&&RR[e.repeat])L.push('RRULE:'+RR[e.repeat]);
   L.push('SUMMARY:'+icsEsc(e.title));if(e.note)L.push('DESCRIPTION:'+icsEsc(e.note));
   if(e.remind!=='none'){const mins=e.time?Number(e.remind):(e.remind==='1440'?15*60:-9*60);
     L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(e.title),'TRIGGER:'+(mins<0?'PT'+(-mins)+'M':'-PT'+mins+'M'),'END:VALARM')}
@@ -734,6 +853,79 @@ function planForm(p){
   if(!p)setTimeout(()=>$('#pA').focus(),250);
 }
 
+/* ---------- GOALS ---------- */
+const goalSaved=g=>(g.start||0)+sumOf(g.adds||[]);
+const goalPct=g=>g.target>0?Math.min(100,Math.floor(goalSaved(g)/g.target*100)):0;
+const gfm=(g,v)=>g.cur==='USD'?fmUsd(v):fm(v);
+function monthsLeft(ds){const now=new Date(),d=parseYmd(ds);d.setHours(23,59);if(d<now)return 0;
+  let m=(d.getFullYear()-now.getFullYear())*12+(d.getMonth()-now.getMonth());if(d.getDate()>=now.getDate())m+=1;return Math.max(1,m)}
+function renderGoals(){
+  const list=[...db.goals].sort((a,b)=>{const ra=goalSaved(a)>=a.target,rb=goalSaved(b)>=b.target;if(ra!==rb)return ra?1:-1;return (a.deadline||'9999').localeCompare(b.deadline||'9999')});
+  $('#goalList').innerHTML=list.length?list.map(g=>{
+    const sv=goalSaved(g),pct=goalPct(g),left=Math.max(0,g.target-sv),done=sv>=g.target;
+    let meta='',need='',late=false;
+    if(g.deadline){const ml=monthsLeft(g.deadline),d=parseYmd(g.deadline);meta='By '+MONTHS[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear();
+      if(!done){if(ml===0){late=true;meta+=' · deadline passed'}else need=`Put aside <b class="num">${gfm(g,Math.ceil(left/ml))}</b> a month for ${ml} ${ml===1?'month':'months'}`}}
+    else meta='No deadline';
+    if(done)need='<b class="inc">Goal reached 🎉</b>';
+    return `<div class="gc${done?' done':''}"><button class="gb" data-goal="${esc(g.id)}"><b>${esc(g.name)}</b><span class="meta${late?' late':''}">${esc(meta)}</span>
+      <div class="pbar"><span style="width:${pct}%"></span></div>
+      <div class="amts"><span><b class="num">${gfm(g,sv)}</b> <span class="mute">of</span> <span class="num">${gfm(g,g.target)}</span></span><span class="mute">${pct}%</span></div>
+      ${need?`<div class="need">${need}</div>`:''}</button>
+      <div class="gact"><button data-gadd="${esc(g.id)}">+ Add money</button></div></div>`}).join('')
+    :'<div class="empty">No goals yet. Tap “+” to create one — for example a car, a trip or an emergency fund.</div>';
+}
+$('#goalList').addEventListener('click',e=>{let b;
+  if(b=e.target.closest('[data-gadd]'))goalAddForm(db.goals.find(x=>x.id===b.dataset.gadd));
+  else if(b=e.target.closest('[data-goal]'))goalForm(db.goals.find(x=>x.id===b.dataset.goal));
+});
+function goalForm(g){
+  const it=g||{id:'',name:'',target:'',cur:'UAH',deadline:'',start:'',adds:[]};let cur=it.cur;
+  const hist=()=>[...(it.adds||[])].sort((a,b)=>b.date.localeCompare(a.date)).map(a=>`<div><span>${esc(shortDate(a.date)+' '+a.date.slice(0,4))}${a.note?' · '+esc(a.note):''}</span><span class="v ${a.amount<0?'exp':'inc'}">${a.amount<0?'':'+'}${gfm(it,a.amount)}</span><button data-hdel="${esc(a.id)}" aria-label="Delete entry">×</button></div>`).join('');
+  openSheet(`<h3>${g?'Goal':'New goal'}</h3>
+  <label for="gN">Goal</label><input class="f" id="gN" value="${esc(it.name)}" placeholder="e.g. Car, trip to Japan, emergency fund">
+  <label>Currency</label>${segHtml('gCur',[['UAH','Hryvnia ₴'],['USD','Dollar $']],cur)}
+  <div class="two"><div><label for="gT">Target amount</label><input class="f" id="gT" inputmode="decimal" placeholder="0" value="${it.target===''?'':esc(it.target)}"></div>
+  <div><label for="gD">Deadline</label><input class="f" type="date" id="gD" value="${esc(it.deadline||'')}"></div></div>
+  <label for="gS">Already saved</label><input class="f" id="gS" inputmode="decimal" placeholder="0" value="${it.start?esc(it.start):''}">
+  ${g&&(it.adds||[]).length?`<h4>Contributions</h4><div class="hist" id="gHist">${hist()}</div>`:''}
+  <div class="acts"><button class="btn" id="gSave">Save</button><button class="btn ghost" id="gCancel">Cancel</button></div>
+  ${g?'<div class="acts"><button class="btn danger" id="gDel">Delete goal</button></div>':''}`);
+  $('#gCur').onclick=x=>{const b=x.target.closest('button');if(!b)return;cur=b.dataset.v;$$('#gCur button').forEach(y=>y.classList.toggle('on',y===b))};
+  if($('#gHist'))$('#gHist').onclick=x=>{const b=x.target.closest('[data-hdel]');if(!b||!confirm('Delete this contribution?'))return;
+    g.adds=g.adds.filter(a=>a.id!==b.dataset.hdel);save();$('#gHist').innerHTML=hist();renderGoals();renderHome()};
+  $('#gCancel').onclick=closeSheet;
+  $('#gSave').onclick=()=>{
+    const name=$('#gN').value.trim(),target=num($('#gT').value),start=$('#gS').value.trim()===''?0:num($('#gS').value);
+    if(!name){$('#gN').focus();toast('Name your goal');return}
+    if(!(target>0)){$('#gT').focus();toast('Enter the target amount');return}
+    if(!(start>=0)){$('#gS').focus();toast('Check the “Already saved” amount');return}
+    const n={name,target,cur,deadline:$('#gD').value,start};
+    if(g)Object.assign(g,n);else db.goals.push(Object.assign({id:uid(),adds:[],ts:Date.now()},n));
+    save();closeSheet();renderGoals();renderHome();
+  };
+  if(g)$('#gDel').onclick=()=>{if(!confirm('Delete the goal “'+g.name+'”?'))return;db.goals=db.goals.filter(x=>x.id!==g.id);save();closeSheet();renderGoals();renderHome()};
+  if(!g)setTimeout(()=>$('#gN').focus(),250);
+}
+function goalAddForm(g){
+  let neg=false;
+  openSheet(`<h3>${esc(g.name)}</h3>
+  ${segHtml('gaT',[['in','Add money'],['out','Take out']],'in')}
+  <label for="gaA">Amount, ${g.cur==='USD'?'$':'₴'}</label><input class="f big-amt" id="gaA" inputmode="decimal" placeholder="0">
+  <label for="gaD">Date</label><input class="f" type="date" id="gaD" value="${today()}">
+  <label for="gaN">Comment</label><input class="f" id="gaN" placeholder="Optional">
+  <div class="acts"><button class="btn" id="gaSave">Save</button><button class="btn ghost" id="gaCancel">Cancel</button></div>`);
+  $('#gaT').onclick=x=>{const b=x.target.closest('button');if(!b)return;neg=b.dataset.v==='out';$$('#gaT button').forEach(y=>y.classList.toggle('on',y===b))};
+  $('#gaCancel').onclick=closeSheet;
+  $('#gaSave').onclick=()=>{const a=num($('#gaA').value);if(!(a>0)){$('#gaA').focus();toast('Enter an amount above zero');return}
+    const before=goalSaved(g)>=g.target;
+    (g.adds=g.adds||[]).push({id:uid(),amount:neg?-a:a,date:$('#gaD').value||today(),note:$('#gaN').value.trim()});
+    save();closeSheet();renderGoals();renderHome();
+    toast(!before&&goalSaved(g)>=g.target?'Goal reached! 🎉':'Saved — '+goalPct(g)+'% of the goal');
+  };
+  setTimeout(()=>$('#gaA').focus(),250);
+}
+
 /* ---------- NOTES ---------- */
 function renderNotes(){
   const q=$('#q').value.trim().toLowerCase();
@@ -764,6 +956,69 @@ function noteForm(note){
   if(!n)setTimeout(()=>$('#nB').focus(),250);
 }
 
+/* ---------- PIN LOCK ---------- */
+const cyrb53=(str,seed=0)=>{let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0;i<str.length;i++){const ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}
+  h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(36)};
+const pinHash=(pin,salt)=>cyrb53(salt+':'+pin+':cashflow',7)+cyrb53(pin+salt,13);
+const hasPin=()=>!!db.security.pinHash;
+let lk={mode:'',buf:'',first:'',fails:0,until:0,onDone:null};
+function lockUI(title,sub,err){$('#lkTitle').textContent=title;$('#lkSub').textContent=sub||'';$('#lkSub').classList.toggle('err',!!err);drawDots()}
+function drawDots(){$$('#lkDots i').forEach((d,i)=>d.classList.toggle('on',i<lk.buf.length))}
+function shake(){const d=$('#lkDots');d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake')}
+function openLock(mode,onDone){
+  lk.mode=mode;lk.buf='';lk.first='';lk.onDone=onDone||null;$('#lock').hidden=false;
+  const alt=$('#lkAlt');alt.hidden=false;
+  if(mode==='set'){lockUI('Create a PIN','4 digits. You will enter it every time you open the app.');alt.hidden=true}
+  else if(mode==='enter'){lockUI('Enter PIN','');alt.textContent='Forgot PIN?'}
+  else if(mode==='chgOld'){lockUI('Change PIN','Enter your current PIN');alt.textContent='Cancel'}
+}
+function closeLock(){$('#lock').hidden=true;lk.mode='';lk.buf='';const f=lk.onDone;lk.onDone=null;if(f)f()}
+function lockKey(k){
+  if(!lk.mode)return;
+  if(lk.until>Date.now())return;
+  if(k==='del'){lk.buf=lk.buf.slice(0,-1);drawDots();return}
+  if(lk.buf.length>=4)return;
+  lk.buf+=k;drawDots();
+  if(lk.buf.length===4)setTimeout(pinEntered,120);
+}
+function pinEntered(){
+  const pin=lk.buf;lk.buf='';
+  const ok=()=>db.security.pinHash===pinHash(pin,db.security.salt);
+  if(lk.mode==='set'||lk.mode==='chgNew'){
+    if(!lk.first){lk.first=pin;lockUI(lk.mode==='set'?'Confirm your PIN':'Confirm new PIN','Enter the same 4 digits again');return}
+    if(lk.first!==pin){lk.first='';shake();lockUI(lk.mode==='set'?'Create a PIN':'New PIN','PINs did not match. Try again.',true);return}
+    const salt=uid();db.security={pinHash:pinHash(pin,salt),salt};save();
+    const msg=lk.mode==='set'?'PIN created':'PIN changed';closeLock();toast(msg);return;
+  }
+  if(ok()){lk.fails=0;if(lk.mode==='chgOld'){lk.mode='chgNew';lk.first='';lockUI('New PIN','Enter a new 4-digit PIN');$('#lkAlt').textContent='Cancel';return}closeLock();return}
+  lk.fails++;shake();
+  if(lk.fails>=5){lk.until=Date.now()+30000;lk.fails=0;lockWait();return}
+  lockUI($('#lkTitle').textContent,'Wrong PIN. '+(5-lk.fails)+' '+(5-lk.fails===1?'try':'tries')+' left.',true);
+}
+function lockWait(){const s=Math.ceil((lk.until-Date.now())/1000);$$('#lkPad button').forEach(b=>b.disabled=s>0);
+  if(s>0){$('#lkSub').textContent='Too many attempts. Try again in '+s+' s.';$('#lkSub').classList.add('err');setTimeout(lockWait,1000)}
+  else lockUI($('#lkTitle').textContent,'')}
+$('#lkPad').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)lockKey(b.dataset.k)});
+document.addEventListener('keydown',e=>{if($('#lock').hidden||!$('#splash').classList.contains('off'))return;if(/^[0-9]$/.test(e.key))lockKey(e.key);else if(e.key==='Backspace')lockKey('del')});
+$('#lkAlt').addEventListener('click',()=>{
+  if(lk.mode==='chgOld'||lk.mode==='chgNew'){lk.onDone=null;closeLock();return}
+  if(lk.mode==='enter'){
+    if(!confirm('Without the PIN the only way in is to erase ALL data on this phone: tasks, money, goals, wishes and notes. If you have a backup file, you can restore it afterwards.\n\nErase everything?'))return;
+    if(!confirm('Are you sure? This cannot be undone.'))return;
+    try{localStorage.removeItem(KEY);localStorage.removeItem(OLD)}catch(e){}
+    location.reload();
+  }
+});
+function changePin(){closeSheet();openLock('chgOld',null)}
+let hiddenAt=0;
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){hiddenAt=Date.now();return}
+  if(hasPin()&&$('#lock').hidden&&hiddenAt&&Date.now()-hiddenAt>60000)openLock('enter',afterUnlock);
+});
+function afterUnlock(){checkReminders(false);renderAll()}
+/* lock on start: under the splash screen */
+openLock(hasPin()?'enter':'set',afterUnlock);
+
 /* ---------- SETTINGS / BACKUP ---------- */
 function segHtml(id,opts,cur){return `<div class="seg" id="${id}">${opts.map(([v,l])=>`<button data-v="${v}" class="${String(v)===String(cur)?'on':''}">${l}</button>`).join('')}</div>`}
 function settingsSheet(){
@@ -774,20 +1029,24 @@ function settingsSheet(){
   <h4>Notifications</h4>
   <div class="card"><p class="mute small" style="margin:0 0 .625rem">They fire while the app is open or right after you open it. For guaranteed reminders, open a task and tap “Add to iPhone Calendar”.</p>
   <button class="btn ghost" id="sNot">${perm==='granted'?'Notifications are on':perm==='unsupported'?'Available after adding to Home Screen':'Turn on notifications'}</button></div>
+  <h4>Security</h4>
+  <div class="card"><p class="mute small" style="margin:0 0 .625rem">The app asks for your PIN every time it opens and after one minute in the background.</p>
+  <button class="btn ghost" id="sPin">Change PIN</button></div>
   <h4>Backup</h4>
   <div class="card"><p class="mute small" style="margin:0 0 .625rem">All data lives only on this phone. Save a copy to Files from time to time so nothing gets lost.</p>
   <div class="acts" style="margin-top:0"><button class="btn ghost" id="sExp">Save backup</button><label class="btn ghost filebtn">Restore<input type="file" id="sImp" accept=".json,application/json" hidden></label></div></div>
-  <p class="mute small">Tasks: ${db.events.length} · Income items: ${db.life.income.length} · Must-pay: ${db.life.fixed.length} · Planned expenses: ${db.plan.length} · Savings entries: ${db.savings.tops.length} · Wishes: ${db.wish.length} · Notes: ${db.notes.length}<br>Version ${APP_VERSION}</p>
+  <p class="mute small">Tasks: ${db.events.length} · Income items: ${db.life.income.length} · Must-pay: ${db.life.fixed.length} · Planned expenses: ${db.plan.length} · Savings entries: ${db.savings.tops.length} · Goals: ${db.goals.length} · Wishes: ${db.wish.length} · Notes: ${db.notes.length}<br>Version ${APP_VERSION}</p>
   <div class="acts"><button class="btn ghost" id="sIntro">Show start screen</button><button class="btn" id="sClose">Close</button></div>`);
   const pick=(id,key,conv)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
     $$(id+' button').forEach(x=>x.classList.toggle('on',x===b));db.settings[key]=conv(b.dataset.v);save();applyLook()});
   pick('#sFont','font',Number);pick('#sTheme','theme',String);
   $('#sClose').onclick=closeSheet;
+  $('#sPin').onclick=changePin;
   $('#sIntro').onclick=()=>{closeSheet();$('#splash').classList.remove('off')};
   $('#sNot').onclick=()=>{if(perm!=='granted')askNotify()};
   $('#sExp').onclick=async()=>{
     const name='organizer-backup-'+today()+'.json';
-    const file=new File([JSON.stringify(db,null,1)],name,{type:'application/json'});
+    const file=new File([JSON.stringify(Object.assign({},db,{security:undefined}),null,1)],name,{type:'application/json'});
     try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return}}catch(e){if(e.name==='AbortError')return}
     const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();a.remove();
   };
@@ -795,17 +1054,17 @@ function settingsSheet(){
     r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.events)||!Array.isArray(d.notes))throw 0;
       if(!confirm('Replace current data with the backup?'))return;
       db={events:d.events.map(x=>Object.assign({done:false},x)),life:d.life&&Array.isArray(d.life.income)?d.life:{income:[],fixed:[]},plan:Array.isArray(d.plan)?d.plan:[],notes:d.notes,
-        wish:Array.isArray(d.wish)?d.wish:[],savings:Object.assign({start:0,tops:[]},d.savings),
+        wish:Array.isArray(d.wish)?d.wish:[],goals:Array.isArray(d.goals)?d.goals:[],security:db.security,savings:Object.assign({start:0,tops:[]},d.savings),
         profile:Object.assign({first:'',last:'',goal:'',photo:''},d.profile),settings:Object.assign({font:120,theme:'system',incog:false},d.settings)};
       save();applyLook();applyIncog();closeSheet();renderAll();toast('Data restored')}catch(err){toast('This does not look like a backup file')}};
     r.readAsText(f)};
 }
 $('#setBtn').addEventListener('click',settingsSheet);
 
-function renderAll(){renderHome();renderTasks();renderCash();renderNotes();renderWish()}
+function renderAll(){renderHome();renderTasks();renderCash();renderNotes();renderWish();renderGoals()}
 renderAll();
 setInterval(()=>{checkReminders(false);renderTasks();if(view==='home')renderHome()},20000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkReminders(false);renderTasks();renderHome()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('#lock').hidden){checkReminders(false);renderTasks();renderHome()}});
 if('serviceWorker'in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 }
 </script>
