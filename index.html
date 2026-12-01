@@ -241,13 +241,13 @@ textarea.f{min-height:6.875rem;resize:vertical}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* ===== Design 2.7: Bento + volumetric icons ===== */
 :root{--bg:#f1f2f4;--card:#fff;--ink:#111318;--mute:#6b7079;--line:#e4e6ea;
-  --t1:#dfe7ff;--t2:#d6f4e3;--t3:#d3efef;--t4:#fde6cf;--t5:#fde0e0;--s1:#d6f4e3;--s2:#fde0e0;--s3:#fdf0c8;
+  --t1:#dfe7ff;--t2:#d6f4e3;--t3:#d3efef;--t4:#fde6cf;--t5:#fde0e0;--t6:#fff1c2;--t7:#ebe5ff;--s1:#d6f4e3;--s2:#fde0e0;--s3:#fdf0c8;
   --hero:#111318;--hero-ink:#fff;--hero-mute:#b8bcc6;--inv:#111318;--inv-ink:#fff}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e0f12;--card:#1a1c21;--ink:#eef0f3;--mute:#9aa0aa;--line:#2a2d35;
-  --t1:#1c2442;--t2:#14301f;--t3:#123032;--t4:#3a2814;--t5:#3a1a1e;--s1:#14301f;--s2:#3a1a1e;--s3:#3a3214;
+  --t1:#1c2442;--t2:#14301f;--t3:#123032;--t4:#3a2814;--t5:#3a1a1e;--t6:#3a3212;--t7:#261f42;--s1:#14301f;--s2:#3a1a1e;--s3:#3a3214;
   --hero:#24272f;--hero-ink:#fff;--hero-mute:#9aa0aa;--inv:#eef0f3;--inv-ink:#111318}}
 :root[data-theme=dark]{--bg:#0e0f12;--card:#1a1c21;--ink:#eef0f3;--mute:#9aa0aa;--line:#2a2d35;
-  --t1:#1c2442;--t2:#14301f;--t3:#123032;--t4:#3a2814;--t5:#3a1a1e;--s1:#14301f;--s2:#3a1a1e;--s3:#3a3214;
+  --t1:#1c2442;--t2:#14301f;--t3:#123032;--t4:#3a2814;--t5:#3a1a1e;--t6:#3a3212;--t7:#261f42;--s1:#14301f;--s2:#3a1a1e;--s3:#3a3214;
   --hero:#24272f;--hero-ink:#fff;--hero-mute:#9aa0aa;--inv:#eef0f3;--inv-ink:#111318}
 h1{font-size:2.375rem;font-weight:800;letter-spacing:-.04em}
 /* profile: compact row + dark goal card */
@@ -265,9 +265,9 @@ h1{font-size:2.375rem;font-weight:800;letter-spacing:-.04em}
 .mi .tx{display:flex;flex-direction:column;justify-content:flex-end;flex:1;width:100%}
 .mi .tx b{font-size:1.25rem;letter-spacing:-.02em}
 .mi .tx>span{white-space:normal;font-size:.875rem;line-height:1.3;margin-top:.125rem}
-.menu .mi:nth-child(1){grid-column:1/-1;min-height:7.5rem;background:var(--t1)}
-.menu .mi:nth-child(2){background:var(--t2)}.menu .mi:nth-child(3){background:var(--t3)}
-.menu .mi:nth-child(4){background:var(--t4)}.menu .mi:nth-child(5){background:var(--t5)}
+.menu [data-go=today]{grid-column:1/-1;min-height:7.5rem;background:var(--t6)}
+.menu [data-go=tasks]{background:var(--t1)}.menu [data-go=cash]{background:var(--t2)}.menu [data-go=goals]{background:var(--t3)}
+.menu [data-go=habits]{background:var(--t7)}.menu [data-go=wish]{background:var(--t4)}.menu [data-go=notes]{background:var(--t5)}
 /* volumetric icons */
 .mi .ti{width:3.25rem;height:3.25rem;border-radius:1rem;position:relative;overflow:hidden;
   box-shadow:inset 0 .125rem 0 rgba(255,255,255,.55),inset 0 -.25rem .5rem rgba(0,0,0,.22),0 .5rem 1rem -.125rem var(--glow),0 .125rem .25rem rgba(0,0,0,.12)}
@@ -277,6 +277,8 @@ h1{font-size:2.375rem;font-weight:800;letter-spacing:-.04em}
 .menu [data-go=cash] .ti{background:linear-gradient(155deg,#5be3a2 0%,#1fb46e 45%,#0d7f4b 100%)!important;--glow:rgba(16,140,80,.5)}
 .menu [data-go=goals] .ti{background:linear-gradient(155deg,#5fe6e0 0%,#14aeb0 45%,#0a7375 100%)!important;--glow:rgba(12,130,132,.5)}
 .menu [data-go=wish] .ti{background:linear-gradient(155deg,#ffc978 0%,#f59a2f 45%,#c9650c 100%)!important;--glow:rgba(220,120,20,.5)}
+.menu [data-go=today] .ti{background:linear-gradient(155deg,#ffe27a 0%,#f5b70a 45%,#c98a00 100%)!important;--glow:rgba(220,160,0,.55)}
+.menu [data-go=habits] .ti{background:linear-gradient(155deg,#c3b0ff 0%,#7c5cf0 45%,#5132c4 100%)!important;--glow:rgba(110,80,230,.5)}
 .menu [data-go=notes] .ti{background:linear-gradient(155deg,#ff9aa7 0%,#f2536a 45%,#c42640 100%)!important;--glow:rgba(220,50,80,.5)}
 /* inner screens */
 .card{border-radius:1.25rem}
@@ -293,6 +295,43 @@ h1{font-size:2.375rem;font-weight:800;letter-spacing:-.04em}
 .fab{background:var(--inv);color:var(--inv-ink);border-radius:1.25rem}
 .gc,.wc{border-radius:1.25rem}
 .wtot{background:var(--hero);color:var(--hero-ink)}.wtot .mute{color:var(--hero-mute)}
+/* ===== 2.8: Today, Habits, Debts ===== */
+.tdate{font-size:1.0625rem;color:var(--mute);margin:-.25rem 0 .75rem}
+.tmoney{display:block;width:100%;text-align:left;background:var(--hero);color:var(--hero-ink);border-radius:1.5rem;padding:1.125rem 1.25rem}
+.tmoney .lbl{color:var(--hero-mute);font-size:.8125rem;display:block}
+.tmoney .big{font-size:2.375rem;font-weight:800;letter-spacing:-.03em;display:block;font-variant-numeric:tabular-nums;line-height:1.15;margin:.125rem 0}
+.tmoney .sub{color:var(--hero-mute);font-size:.875rem;display:block}
+.soon{display:flex;gap:.75rem;align-items:center;width:100%;text-align:left;min-height:3.25rem}
+.soon .d{min-width:4.25rem;font-size:.8125rem;color:var(--mute);font-weight:600;white-space:nowrap}
+.soon .sp{font-weight:600}
+.habit{padding:.75rem .875rem}
+.hrow{display:flex;align-items:center;gap:.75rem}
+.hic{width:2.75rem;height:2.75rem;border-radius:.875rem;background:var(--t7);display:grid;place-items:center;font-size:1.375rem;flex:none}
+.hb{flex:1;text-align:left;display:flex;flex-direction:column;min-height:2.75rem;justify-content:center}
+.hb b{font-size:1.0625rem}
+.hchk{min-width:3.25rem;height:3.25rem;border-radius:1rem;border:.125rem solid var(--line);color:var(--mute);font-weight:700;font-size:.9375rem;font-variant-numeric:tabular-nums;display:grid;place-items:center;flex:none;padding:0 .5rem}
+.hchk.on{background:var(--inc);border-color:var(--inc);color:#fff}
+.hchk svg{width:1.375rem;height:1.375rem}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.375rem;margin-top:.625rem}
+.week span{display:flex;flex-direction:column;align-items:center;gap:.25rem;font-size:.6875rem;color:var(--mute)}
+.week i{width:100%;height:.5rem;border-radius:99px;background:var(--line)}
+.week i.ok{background:var(--inc)}.week i.off{background:transparent;border:1px dashed var(--line)}
+.week span.td{color:var(--ink);font-weight:700}
+.hsum{display:flex;align-items:center;justify-content:space-between;gap:.75rem;background:var(--hero);color:var(--hero-ink);border-radius:1.25rem;margin-bottom:.75rem}
+.hsum b{font-size:1.125rem}.hsum span{color:var(--hero-mute);font-size:.875rem;white-space:nowrap}
+.icons{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.375rem}
+.icons button{height:2.75rem;border-radius:.75rem;background:var(--card);font-size:1.375rem;border:.125rem solid transparent}
+.icons button.on{border-color:var(--ink)}
+.dows{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.25rem}
+.dows button{height:2.5rem;border-radius:.625rem;background:var(--card);font-weight:600;font-size:.8125rem;color:var(--mute)}
+.dows button.on{background:var(--inv);color:var(--inv-ink)}
+.presets{display:flex;flex-wrap:wrap;gap:.375rem}
+.presets button{min-height:2.25rem;padding:0 .75rem;border-radius:99px;background:var(--card);font-weight:600;font-size:.875rem}
+.dprog{height:.375rem;border-radius:99px;background:var(--line);overflow:hidden;margin:.375rem 0 .125rem}
+.dprog span{display:block;height:100%;background:var(--inc)}
+.v.mute{color:var(--mute);text-decoration:line-through}
+.tgoal{display:block;width:100%;text-align:left}
+.tgoal .pbar span{background:#0f8b8d}
 </style>
 </head>
 <body>
@@ -334,9 +373,11 @@ h1{font-size:2.375rem;font-weight:800;letter-spacing:-.04em}
     <button class="goal" id="hGoal"><span class="lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>My goal</span><p id="hGoalTx" translate="no"></p></button>
   </div>
   <div class="menu">
+    <button class="mi" data-go="today"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="tx"><b>Today</b><span id="sumToday"></span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="mi" data-go="tasks"><span class="ti" style="background:#2457d6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M8 13l3 3 5-6"/></svg></span><span class="tx"><b>To Do Tasks</b><span id="sumTasks"></span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="mi" data-go="cash"><span class="ti" style="background:#1f8a5b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="13" rx="3"/><path d="M2.5 10h19M16 15h2"/></svg></span><span class="tx"><b>Cashflow</b><span id="sumCash"></span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="mi" data-go="goals"><span class="ti" style="background:#0f8b8d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span><span class="tx"><b>Goals</b><span id="sumGoals"></span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="mi" data-go="habits"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-2 2-5 5-5 8a7 7 0 0 0 7 7z"/></svg></span><span class="tx"><b>Habits</b><span id="sumHabits"></span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="mi" data-go="wish"><span class="ti" style="background:#d9822b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-1.5-3-6-4-6-1.5S9.5 8 12 8zm0 0c1.5-3 6-4 6-1.5S14.5 8 12 8z"/></svg></span><span class="tx"><b>Wishlist</b><span id="sumWish"></span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="mi" data-go="notes"><span class="ti" style="background:#e5484d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h3"/></svg></span><span class="tx"><b>Notes</b><span id="sumNotes"></span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
@@ -405,6 +446,8 @@ h1{font-size:2.375rem;font-weight:800;letter-spacing:-.04em}
     <div class="list" id="mFixList"></div>
   </div>
   <div class="pane" id="savePane">
+    <div class="seg sub" id="saveSeg"><button data-s="sav" class="on">My savings</button><button data-s="debt">Debts</button></div>
+    <div id="savSub">
     <div class="mute small">Total savings, USD</div>
     <div class="bal num" id="sTotal"></div>
     <div class="two" style="margin-top:.75rem">
@@ -414,7 +457,38 @@ h1{font-size:2.375rem;font-weight:800;letter-spacing:-.04em}
     <h2>Top-ups</h2>
     <div class="list" id="topList"></div>
     <button class="addrow" id="addTop">+ Add top-up</button>
+    </div>
+    <div id="debtSub" hidden>
+      <div class="two">
+        <div class="card"><span class="mute small">Owed to me</span><b class="big inc num" id="dOwed"></b></div>
+        <div class="card"><span class="mute small">I owe</span><b class="big exp num" id="dOwe"></b></div>
+      </div>
+      <div class="chips" id="debtChips" style="margin-top:.875rem"><button data-f="all" class="on">All</button><button data-f="in">Owed to me</button><button data-f="out">I owe</button></div>
+      <div class="list" id="debtList"></div>
+      <button class="addrow" id="addDebt">+ Add debt</button>
+      <h2 id="debtDoneH" hidden>Settled</h2>
+      <div class="list" id="debtDone"></div>
+    </div>
   </div>
+</section>
+
+<!-- TODAY -->
+<section id="today" class="view">
+  <div class="tdate" id="tdDate"></div>
+  <button class="tmoney" id="tdMoney"><span class="lbl">You can spend per day</span><b class="big num" id="tdPer"></b><span class="sub" id="tdLeft"></span></button>
+  <h2><span class="sp">Tasks for today</span><button class="btn ghost sm" id="tdAddTask">+ Task</button></h2>
+  <div class="list" id="tdTasks"></div>
+  <h2>Habits</h2>
+  <div class="list" id="tdHabits"></div>
+  <h2>Coming up · 7 days</h2>
+  <div class="list" id="tdSoon"></div>
+  <div id="tdGoalWrap"><h2>Goal</h2><div id="tdGoal"></div></div>
+</section>
+
+<!-- HABITS -->
+<section id="habits" class="view">
+  <div class="card hsum"><b id="hSumTx"></b><span id="hBestTx"></span></div>
+  <div class="list" id="habitList"></div>
 </section>
 
 <!-- GOALS -->
@@ -444,12 +518,12 @@ h1{font-size:2.375rem;font-weight:800;letter-spacing:-.04em}
 
 <script>
 {
-const APP_VERSION='2.7';
+const APP_VERSION='2.8';
 const KEY='organizer.v2',OLD='organizer.v1';
 const $=s=>document.querySelector(s);
 const $$=s=>document.querySelectorAll(s);
 /* ---------- i18n ---------- */
-const UK={"Home": "Головна", "To Do Tasks": "Справи", "Cashflow": "Кешфлоу", "Notes": "Нотатки", "Wishlist": "Вішлист", "Goals": "Цілі", "Settings": "Налаштування", "Get started": "Почати", "Back to Home": "На головну", "Edit profile": "Редагувати профіль", "Incognito mode": "Режим інкогніто", "Add": "Додати", "Previous month": "Попередній місяць", "Next month": "Наступний місяць", "Delete": "Видалити", "Search notes": "Пошук у нотатках", "A budget is not a limit on your freedom, it is a tool that gives you freedom.": "Бюджет — це не обмеження свободи, а інструмент, який дає тобі свободу.", "My goal": "Моя ціль", "Add your name": "Додайте своє імʼя", "Tap to write the goal you are working towards": "Торкніться, щоб написати ціль, до якої ви йдете", "Calendar": "Календар", "Task list": "Список справ", "Today": "Сьогодні", "Completed": "Виконані", "All": "Усі", "High": "Високий", "Medium": "Середній", "Low": "Низький", "None": "Без", "Overdue": "Прострочені", "All day": "Весь день", "Task": "Справа", "New task": "Нова справа", "Title": "Назва", "Date": "Дата", "Time": "Час", "Priority": "Пріоритет", "Repeat": "Повтор", "Reminder": "Нагадування", "Note": "Примітка", "Optional": "Необовʼязково", "Save": "Зберегти", "Cancel": "Скасувати", "Add to iPhone Calendar": "Додати в Календар iPhone", "“Add to iPhone Calendar” creates the event with a system reminder that fires even when this app is closed.": "«Додати в Календар iPhone» створює подію із системним нагадуванням, яке спрацює, навіть коли застосунок закрито.", "e.g. Doctor appointment": "Напр., прийом у лікаря", "Mark as done": "Позначити виконаним", "Mark as not done": "Повернути в заплановані", "No reminder": "Без нагадування", "At time of event": "У момент події", "5 min before": "За 5 хв", "15 min before": "За 15 хв", "30 min before": "За 30 хв", "1 hour before": "За 1 год", "2 hours before": "За 2 год", "1 day before": "За 1 день", "Does not repeat": "Не повторювати", "Every day": "Щодня", "Every weekday (Mon–Fri)": "Щобудня (пн–пт)", "Every week": "Щотижня", "Every 2 weeks": "Раз на 2 тижні", "Every month": "Щомісяця", "Every year": "Щороку", "Daily": "Щодня", "Weekdays": "Будні", "Weekly": "Щотижня", "Monthly": "Щомісяця", "Yearly": "Щороку", "Nothing planned. Tap “+” to add a task.": "Нічого не заплановано. Натисніть «+», щоб додати справу.", "No planned tasks. Add one with “+” or in the calendar.": "Запланованих справ немає. Додайте через «+» або в календарі.", "No planned tasks with this priority.": "Немає запланованих справ з таким пріоритетом.", "Tasks you tick off will appear here.": "Тут зʼявляться справи, які ви позначите галочкою.", "Moved to Completed": "Перенесено у виконані", "Moved back to Planned": "Повернуто в заплановані", "Enter a title": "Вкажіть назву", "Choose a date": "Виберіть дату", "Delete this task?": "Видалити справу?", "Where are you in life?": "Де ти зараз у житті?", "This month": "Цей місяць", "Savings": "Заощадження", "Your regular monthly income and the expenses you must pay every month.": "Ваші регулярні щомісячні доходи та витрати, які потрібно сплачувати щомісяця.", "Left each month after must-pay expenses": "Залишається щомісяця після обовʼязкових витрат", "Income": "Доходи", "Must-pay expenses": "Обовʼязкові витрати", "Must-pay": "Обовʼязкові", "+ Add income": "+ Додати дохід", "+ Add must-pay expense": "+ Додати обовʼязкову витрату", "Balance for the month": "Баланс місяця", "Planned": "Планові", "Left": "Залишок", "Planned expenses": "Планові витрати", "+ Add planned expense": "+ Додати планову витрату", "from “Where are you in life?”": "з розділу «Де ти зараз у житті?»", "Add your salary and any other regular income.": "Додайте зарплату та інші регулярні доходи.", "Add rent, utilities, loans — what you pay every month.": "Додайте оренду, комунальні, кредити — усе, що платите щомісяця.", "Add what you plan to spend this month: groceries, trips, gifts…": "Додайте, що плануєте витратити цього місяця: продукти, поїздки, подарунки…", "No income yet — add it in “Where are you in life?”.": "Доходів ще немає — додайте їх у розділі «Де ти зараз у житті?».", "No must-pay expenses yet.": "Обовʼязкових витрат ще немає.", "Name": "Назва", "Amount per month, ₴": "Сума на місяць, ₴", "Amount, ₴": "Сума, ₴", "Amount, $": "Сума, $", "Enter a name": "Вкажіть назву", "Enter an amount above zero": "Вкажіть суму більше нуля", "Enter an amount": "Вкажіть суму", "e.g. Salary": "Напр., зарплата", "e.g. Rent": "Напр., оренда", "Planned expense": "Планова витрата", "New planned expense": "Нова планова витрата", "What for": "На що", "Category": "Категорія", "e.g. Weekly groceries": "Напр., продукти на тиждень", "Delete this expense?": "Видалити витрату?", "Groceries": "Продукти", "Cafes & restaurants": "Кафе і ресторани", "Transport": "Транспорт", "Health": "Здоровʼя", "Clothing": "Одяг", "Entertainment": "Розваги", "Gifts": "Подарунки", "Education": "Освіта", "Home ": "Дім", "Travel": "Подорожі", "Other": "Інше", "Rent": "Оренда", "Utilities": "Комунальні", "Phone & internet": "Звʼязок та інтернет", "Loan payment": "Платіж за кредитом", "Insurance": "Страхування", "Subscriptions": "Підписки", "Kindergarten / school": "Садочок / школа", "Transport pass": "Проїзний", "Salary": "Зарплата", "Side job": "Підробіток", "Freelance": "Фриланс", "Rental income": "Дохід від оренди", "Pension": "Пенсія", "Total savings, USD": "Усього заощаджень, USD", "Starting amount · edit": "Стартова сума · змінити", "Added this month": "Додано цього місяця", "Top-ups": "Поповнення", "+ Add top-up": "+ Додати поповнення", "Every time you put money aside, add a top-up here.": "Щоразу, коли відкладаєте гроші, додавайте тут поповнення.", "Savings you have now": "Скільки заощаджень у вас зараз", "How much you have saved before you started tracking top-ups.": "Скільки ви заощадили до того, як почали вести поповнення.", "Top-up": "Поповнення", "Withdrawal": "Зняття", "Comment": "Коментар", "Optional, e.g. From salary": "Необовʼязково, напр. із зарплати", "Delete this entry?": "Видалити запис?", "Incognito on — numbers hidden": "Інкогніто увімкнено — суми приховано", "Incognito off — numbers visible": "Інкогніто вимкнено — суми видно", "Show numbers": "Показати суми", "Hide numbers (incognito)": "Приховати суми (інкогніто)", "Financial goals: how much you need, by when, and how much to put aside each month.": "Фінансові цілі: скільки потрібно, до якого часу і скільки відкладати щомісяця.", "No goals yet. Tap “+” to create one — for example a car, a trip or an emergency fund.": "Цілей ще немає. Натисніть «+», щоб створити — наприклад, авто, подорож чи резервний фонд.", "+ Add money": "+ Додати гроші", "Goal": "Ціль", "New goal": "Нова ціль", "Currency": "Валюта", "Hryvnia ₴": "Гривня ₴", "Dollar $": "Долар $", "Target amount": "Потрібна сума", "Deadline": "Дедлайн", "Already saved": "Вже накопичено", "Contributions": "Внески", "Delete goal": "Видалити ціль", "e.g. Car, trip to Japan, emergency fund": "Напр., авто, подорож до Японії, резервний фонд", "Add money": "Додати", "Take out": "Зняти", "Goal reached 🎉": "Ціль досягнута 🎉", "Goal reached! 🎉": "Ціль досягнута! 🎉", "No deadline": "Без дедлайну", "of": "з", "Name your goal": "Назвіть ціль", "Enter the target amount": "Вкажіть потрібну суму", "Check the “Already saved” amount": "Перевірте суму «Вже накопичено»", "Delete this contribution?": "Видалити внесок?", "Delete entry": "Видалити запис", "Total for all wishes": "Разом за всі бажання", "Wish": "Бажання", "New wish": "Нове бажання", "Price, ₴": "Ціна, ₴", "Link": "Посилання", "Paste a link to the shop page": "Вставте посилання на сторінку магазину", "e.g. New bike": "Напр., новий велосипед", "No link": "Без посилання", "Enter a price": "Вкажіть ціну", "This link does not look right": "Посилання виглядає неправильно", "Your wishlist is empty. Tap “+” to add something you want.": "Вішлист порожній. Натисніть «+», щоб додати бажання.", "Untitled": "Без назви", "Write your note": "Текст нотатки", "Done": "Готово", "Saved automatically.": "Зберігається автоматично.", "Nothing found.": "Нічого не знайдено.", "No notes yet. Tap “+” to create one.": "Нотаток ще немає. Натисніть «+», щоб створити.", "Delete this note?": "Видалити нотатку?", "Profile": "Профіль", "Upload photo": "Завантажити фото", "Remove photo": "Видалити фото", "First name": "Імʼя", "Last name": "Прізвище", "e.g. Save ₴200,000 for a family trip by summer": "Напр., накопичити ₴200 000 на сімейну подорож до літа", "Could not open this image": "Не вдалося відкрити зображення", "Text size": "Розмір тексту", "Theme": "Тема", "System": "Системна", "Dark": "Темна", "Light": "Світла", "Notifications": "Сповіщення", "They fire while the app is open or right after you open it. For guaranteed reminders, open a task and tap “Add to iPhone Calendar”.": "Спрацьовують, коли застосунок відкритий або щойно відкрився. Для гарантованих нагадувань відкрийте справу й натисніть «Додати в Календар iPhone».", "Notifications are on": "Сповіщення увімкнено", "Available after adding to Home Screen": "Доступно після додавання на головний екран", "Turn on notifications": "Увімкнути сповіщення", "Notifications on": "Сповіщення увімкнено", "Notifications not allowed": "Сповіщення не дозволено", "Notifications work only in the Home Screen app": "Сповіщення працюють лише в застосунку з головного екрана", "Security": "Безпека", "The app asks for your PIN every time it opens and after one minute in the background.": "Застосунок питає PIN при кожному відкритті та після хвилини у фоні.", "Change PIN": "Змінити PIN", "Backup": "Резервна копія", "All data lives only on this phone. Save a copy to Files from time to time so nothing gets lost.": "Усі дані зберігаються лише на цьому телефоні. Час від часу зберігайте копію у «Файли», щоб нічого не втратити.", "Save backup": "Зберегти копію", "Restore": "Відновити", "Show start screen": "Показати стартовий екран", "Close": "Закрити", "Replace current data with the backup?": "Замінити поточні дані даними з копії?", "Data restored": "Дані відновлено", "This does not look like a backup file": "Це не схоже на файл резервної копії", "Could not save data — storage is full": "Не вдалося зберегти дані — памʼять заповнена", "Enter PIN": "Введіть PIN", "Create a PIN": "Створіть PIN", "4 digits. You will enter it every time you open the app.": "4 цифри. Ви вводитимете його щоразу, коли відкриваєте застосунок.", "Confirm your PIN": "Підтвердіть PIN", "Confirm new PIN": "Підтвердіть новий PIN", "Enter the same 4 digits again": "Введіть ті самі 4 цифри ще раз", "PINs did not match. Try again.": "PIN-коди не збіглися. Спробуйте ще раз.", "PIN created": "PIN створено", "PIN changed": "PIN змінено", "Enter your current PIN": "Введіть поточний PIN", "New PIN": "Новий PIN", "Enter a new 4-digit PIN": "Введіть новий PIN з 4 цифр", "Forgot PIN?": "Забули PIN?", "Are you sure? This cannot be undone.": "Ви впевнені? Це не можна скасувати.", "Without the PIN the only way in is to erase ALL data on this phone: tasks, money, goals, wishes and notes. If you have a backup file, you can restore it afterwards.\n\nErase everything?": "Без PIN-коду єдиний спосіб увійти — стерти ВСІ дані на цьому телефоні: справи, фінанси, цілі, бажання й нотатки. Якщо у вас є файл резервної копії, його можна буде відновити.\n\nСтерти все?", "Delete “{x}”?": "Видалити «{x}»?", "Delete the goal “{x}”?": "Видалити ціль «{x}»?", "Done · next one on {x}": "Готово · наступна {x}", "Saved — {x}% of the goal": "Збережено — {x}% цілі", "Edit income": "Змінити дохід", "Add income": "Додати дохід", "Edit must-pay expense": "Змінити обовʼязкову витрату", "Add must-pay expense": "Додати обовʼязкову витрату", "Edit top-up": "Змінити поповнення", "Add top-up": "Додати поповнення", "Edit withdrawal": "Змінити зняття", "Add withdrawal": "Додати зняття", "{x} priority": "{x} пріоритет", "Today · {x}": "Сьогодні · {x}", "This month: {x} left": "Цього місяця лишається {x}", "Set up your income and expenses": "Додайте доходи й витрати", "Set a goal and track your progress": "Поставте ціль і стежте за прогресом", "Add the things you dream about": "Додайте те, про що мрієте", "No notes yet": "Нотаток ще немає", "No planned tasks": "Немає запланованих справ", "all reached": "усі досягнуті", "next: {x}": "далі: {x}", "deadline passed": "дедлайн минув", "By {x}": "До {x}", "Put aside {x} a month for {n}": "Відкладайте {x} на місяць протягом {n}", "Wrong PIN. {n} left.": "Неправильний PIN. Залишилось спроб: {n}.", "Too many attempts. Try again in {n} s.": "Забагато спроб. Спробуйте через {n} с.", "Version": "Версія", "Tasks": "Справи", "Income items": "Доходи", "Planned expenses ": "Планові витрати", "Savings entries": "Записи заощаджень", "Wishes": "Бажання"};
+const UK={"Home": "Головна", "To Do Tasks": "Справи", "Cashflow": "Кешфлоу", "Notes": "Нотатки", "Wishlist": "Вішлист", "Goals": "Цілі", "Settings": "Налаштування", "Get started": "Почати", "Back to Home": "На головну", "Edit profile": "Редагувати профіль", "Incognito mode": "Режим інкогніто", "Add": "Додати", "Previous month": "Попередній місяць", "Next month": "Наступний місяць", "Delete": "Видалити", "Search notes": "Пошук у нотатках", "A budget is not a limit on your freedom, it is a tool that gives you freedom.": "Бюджет — це не обмеження свободи, а інструмент, який дає тобі свободу.", "My goal": "Моя ціль", "Add your name": "Додайте своє імʼя", "Tap to write the goal you are working towards": "Торкніться, щоб написати ціль, до якої ви йдете", "Calendar": "Календар", "Task list": "Список справ", "Today": "Сьогодні", "Completed": "Виконані", "All": "Усі", "High": "Високий", "Medium": "Середній", "Low": "Низький", "None": "Без", "Overdue": "Прострочені", "All day": "Весь день", "Task": "Справа", "New task": "Нова справа", "Title": "Назва", "Date": "Дата", "Time": "Час", "Priority": "Пріоритет", "Repeat": "Повтор", "Reminder": "Нагадування", "Note": "Примітка", "Optional": "Необовʼязково", "Save": "Зберегти", "Cancel": "Скасувати", "Add to iPhone Calendar": "Додати в Календар iPhone", "“Add to iPhone Calendar” creates the event with a system reminder that fires even when this app is closed.": "«Додати в Календар iPhone» створює подію із системним нагадуванням, яке спрацює, навіть коли застосунок закрито.", "e.g. Doctor appointment": "Напр., прийом у лікаря", "Mark as done": "Позначити виконаним", "Mark as not done": "Повернути в заплановані", "No reminder": "Без нагадування", "At time of event": "У момент події", "5 min before": "За 5 хв", "15 min before": "За 15 хв", "30 min before": "За 30 хв", "1 hour before": "За 1 год", "2 hours before": "За 2 год", "1 day before": "За 1 день", "Does not repeat": "Не повторювати", "Every day": "Щодня", "Every weekday (Mon–Fri)": "Щобудня (пн–пт)", "Every week": "Щотижня", "Every 2 weeks": "Раз на 2 тижні", "Every month": "Щомісяця", "Every year": "Щороку", "Daily": "Щодня", "Weekdays": "Будні", "Weekly": "Щотижня", "Monthly": "Щомісяця", "Yearly": "Щороку", "Nothing planned. Tap “+” to add a task.": "Нічого не заплановано. Натисніть «+», щоб додати справу.", "No planned tasks. Add one with “+” or in the calendar.": "Запланованих справ немає. Додайте через «+» або в календарі.", "No planned tasks with this priority.": "Немає запланованих справ з таким пріоритетом.", "Tasks you tick off will appear here.": "Тут зʼявляться справи, які ви позначите галочкою.", "Moved to Completed": "Перенесено у виконані", "Moved back to Planned": "Повернуто в заплановані", "Enter a title": "Вкажіть назву", "Choose a date": "Виберіть дату", "Delete this task?": "Видалити справу?", "Where are you in life?": "Де ти зараз у житті?", "This month": "Цей місяць", "Savings": "Заощадження", "Your regular monthly income and the expenses you must pay every month.": "Ваші регулярні щомісячні доходи та витрати, які потрібно сплачувати щомісяця.", "Left each month after must-pay expenses": "Залишається щомісяця після обовʼязкових витрат", "Income": "Доходи", "Must-pay expenses": "Обовʼязкові витрати", "Must-pay": "Обовʼязкові", "+ Add income": "+ Додати дохід", "+ Add must-pay expense": "+ Додати обовʼязкову витрату", "Balance for the month": "Баланс місяця", "Planned": "Планові", "Left": "Залишок", "Planned expenses": "Планові витрати", "+ Add planned expense": "+ Додати планову витрату", "from “Where are you in life?”": "з розділу «Де ти зараз у житті?»", "Add your salary and any other regular income.": "Додайте зарплату та інші регулярні доходи.", "Add rent, utilities, loans — what you pay every month.": "Додайте оренду, комунальні, кредити — усе, що платите щомісяця.", "Add what you plan to spend this month: groceries, trips, gifts…": "Додайте, що плануєте витратити цього місяця: продукти, поїздки, подарунки…", "No income yet — add it in “Where are you in life?”.": "Доходів ще немає — додайте їх у розділі «Де ти зараз у житті?».", "No must-pay expenses yet.": "Обовʼязкових витрат ще немає.", "Name": "Назва", "Amount per month, ₴": "Сума на місяць, ₴", "Amount, ₴": "Сума, ₴", "Amount, $": "Сума, $", "Enter a name": "Вкажіть назву", "Enter an amount above zero": "Вкажіть суму більше нуля", "Enter an amount": "Вкажіть суму", "e.g. Salary": "Напр., зарплата", "e.g. Rent": "Напр., оренда", "Planned expense": "Планова витрата", "New planned expense": "Нова планова витрата", "What for": "На що", "Category": "Категорія", "e.g. Weekly groceries": "Напр., продукти на тиждень", "Delete this expense?": "Видалити витрату?", "Groceries": "Продукти", "Cafes & restaurants": "Кафе і ресторани", "Transport": "Транспорт", "Health": "Здоровʼя", "Clothing": "Одяг", "Entertainment": "Розваги", "Gifts": "Подарунки", "Education": "Освіта", "Home ": "Дім", "Travel": "Подорожі", "Other": "Інше", "Rent": "Оренда", "Utilities": "Комунальні", "Phone & internet": "Звʼязок та інтернет", "Loan payment": "Платіж за кредитом", "Insurance": "Страхування", "Subscriptions": "Підписки", "Kindergarten / school": "Садочок / школа", "Transport pass": "Проїзний", "Salary": "Зарплата", "Side job": "Підробіток", "Freelance": "Фриланс", "Rental income": "Дохід від оренди", "Pension": "Пенсія", "Total savings, USD": "Усього заощаджень, USD", "Starting amount · edit": "Стартова сума · змінити", "Added this month": "Додано цього місяця", "Top-ups": "Поповнення", "+ Add top-up": "+ Додати поповнення", "Every time you put money aside, add a top-up here.": "Щоразу, коли відкладаєте гроші, додавайте тут поповнення.", "Savings you have now": "Скільки заощаджень у вас зараз", "How much you have saved before you started tracking top-ups.": "Скільки ви заощадили до того, як почали вести поповнення.", "Top-up": "Поповнення", "Withdrawal": "Зняття", "Comment": "Коментар", "Optional, e.g. From salary": "Необовʼязково, напр. із зарплати", "Delete this entry?": "Видалити запис?", "Incognito on — numbers hidden": "Інкогніто увімкнено — суми приховано", "Incognito off — numbers visible": "Інкогніто вимкнено — суми видно", "Show numbers": "Показати суми", "Hide numbers (incognito)": "Приховати суми (інкогніто)", "Financial goals: how much you need, by when, and how much to put aside each month.": "Фінансові цілі: скільки потрібно, до якого часу і скільки відкладати щомісяця.", "No goals yet. Tap “+” to create one — for example a car, a trip or an emergency fund.": "Цілей ще немає. Натисніть «+», щоб створити — наприклад, авто, подорож чи резервний фонд.", "+ Add money": "+ Додати гроші", "Goal": "Ціль", "New goal": "Нова ціль", "Currency": "Валюта", "Hryvnia ₴": "Гривня ₴", "Dollar $": "Долар $", "Target amount": "Потрібна сума", "Deadline": "Дедлайн", "Already saved": "Вже накопичено", "Contributions": "Внески", "Delete goal": "Видалити ціль", "e.g. Car, trip to Japan, emergency fund": "Напр., авто, подорож до Японії, резервний фонд", "Add money": "Додати", "Take out": "Зняти", "Goal reached 🎉": "Ціль досягнута 🎉", "Goal reached! 🎉": "Ціль досягнута! 🎉", "No deadline": "Без дедлайну", "of": "з", "Name your goal": "Назвіть ціль", "Enter the target amount": "Вкажіть потрібну суму", "Check the “Already saved” amount": "Перевірте суму «Вже накопичено»", "Delete this contribution?": "Видалити внесок?", "Delete entry": "Видалити запис", "Total for all wishes": "Разом за всі бажання", "Wish": "Бажання", "New wish": "Нове бажання", "Price, ₴": "Ціна, ₴", "Link": "Посилання", "Paste a link to the shop page": "Вставте посилання на сторінку магазину", "e.g. New bike": "Напр., новий велосипед", "No link": "Без посилання", "Enter a price": "Вкажіть ціну", "This link does not look right": "Посилання виглядає неправильно", "Your wishlist is empty. Tap “+” to add something you want.": "Вішлист порожній. Натисніть «+», щоб додати бажання.", "Untitled": "Без назви", "Write your note": "Текст нотатки", "Done": "Готово", "Saved automatically.": "Зберігається автоматично.", "Nothing found.": "Нічого не знайдено.", "No notes yet. Tap “+” to create one.": "Нотаток ще немає. Натисніть «+», щоб створити.", "Delete this note?": "Видалити нотатку?", "Profile": "Профіль", "Upload photo": "Завантажити фото", "Remove photo": "Видалити фото", "First name": "Імʼя", "Last name": "Прізвище", "e.g. Save ₴200,000 for a family trip by summer": "Напр., накопичити ₴200 000 на сімейну подорож до літа", "Could not open this image": "Не вдалося відкрити зображення", "Text size": "Розмір тексту", "Theme": "Тема", "System": "Системна", "Dark": "Темна", "Light": "Світла", "Notifications": "Сповіщення", "They fire while the app is open or right after you open it. For guaranteed reminders, open a task and tap “Add to iPhone Calendar”.": "Спрацьовують, коли застосунок відкритий або щойно відкрився. Для гарантованих нагадувань відкрийте справу й натисніть «Додати в Календар iPhone».", "Notifications are on": "Сповіщення увімкнено", "Available after adding to Home Screen": "Доступно після додавання на головний екран", "Turn on notifications": "Увімкнути сповіщення", "Notifications on": "Сповіщення увімкнено", "Notifications not allowed": "Сповіщення не дозволено", "Notifications work only in the Home Screen app": "Сповіщення працюють лише в застосунку з головного екрана", "Security": "Безпека", "The app asks for your PIN every time it opens and after one minute in the background.": "Застосунок питає PIN при кожному відкритті та після хвилини у фоні.", "Change PIN": "Змінити PIN", "Backup": "Резервна копія", "All data lives only on this phone. Save a copy to Files from time to time so nothing gets lost.": "Усі дані зберігаються лише на цьому телефоні. Час від часу зберігайте копію у «Файли», щоб нічого не втратити.", "Save backup": "Зберегти копію", "Restore": "Відновити", "Show start screen": "Показати стартовий екран", "Close": "Закрити", "Replace current data with the backup?": "Замінити поточні дані даними з копії?", "Data restored": "Дані відновлено", "This does not look like a backup file": "Це не схоже на файл резервної копії", "Could not save data — storage is full": "Не вдалося зберегти дані — памʼять заповнена", "Enter PIN": "Введіть PIN", "Create a PIN": "Створіть PIN", "4 digits. You will enter it every time you open the app.": "4 цифри. Ви вводитимете його щоразу, коли відкриваєте застосунок.", "Confirm your PIN": "Підтвердіть PIN", "Confirm new PIN": "Підтвердіть новий PIN", "Enter the same 4 digits again": "Введіть ті самі 4 цифри ще раз", "PINs did not match. Try again.": "PIN-коди не збіглися. Спробуйте ще раз.", "PIN created": "PIN створено", "PIN changed": "PIN змінено", "Enter your current PIN": "Введіть поточний PIN", "New PIN": "Новий PIN", "Enter a new 4-digit PIN": "Введіть новий PIN з 4 цифр", "Forgot PIN?": "Забули PIN?", "Are you sure? This cannot be undone.": "Ви впевнені? Це не можна скасувати.", "Without the PIN the only way in is to erase ALL data on this phone: tasks, money, goals, wishes and notes. If you have a backup file, you can restore it afterwards.\n\nErase everything?": "Без PIN-коду єдиний спосіб увійти — стерти ВСІ дані на цьому телефоні: справи, фінанси, цілі, бажання й нотатки. Якщо у вас є файл резервної копії, його можна буде відновити.\n\nСтерти все?", "Delete “{x}”?": "Видалити «{x}»?", "Delete the goal “{x}”?": "Видалити ціль «{x}»?", "Done · next one on {x}": "Готово · наступна {x}", "Saved — {x}% of the goal": "Збережено — {x}% цілі", "Edit income": "Змінити дохід", "Add income": "Додати дохід", "Edit must-pay expense": "Змінити обовʼязкову витрату", "Add must-pay expense": "Додати обовʼязкову витрату", "Edit top-up": "Змінити поповнення", "Add top-up": "Додати поповнення", "Edit withdrawal": "Змінити зняття", "Add withdrawal": "Додати зняття", "{x} priority": "{x} пріоритет", "Today · {x}": "Сьогодні · {x}", "This month: {x} left": "Цього місяця лишається {x}", "Set up your income and expenses": "Додайте доходи й витрати", "Set a goal and track your progress": "Поставте ціль і стежте за прогресом", "Add the things you dream about": "Додайте те, про що мрієте", "No notes yet": "Нотаток ще немає", "No planned tasks": "Немає запланованих справ", "all reached": "усі досягнуті", "next: {x}": "далі: {x}", "deadline passed": "дедлайн минув", "By {x}": "До {x}", "Put aside {x} a month for {n}": "Відкладайте {x} на місяць протягом {n}", "Wrong PIN. {n} left.": "Неправильний PIN. Залишилось спроб: {n}.", "Too many attempts. Try again in {n} s.": "Забагато спроб. Спробуйте через {n} с.", "Version": "Версія", "Tasks": "Справи", "Income items": "Доходи", "Planned expenses ": "Планові витрати", "Savings entries": "Записи заощаджень", "Wishes": "Бажання", "Habits": "Звички", "My savings": "Мої заощадження", "Debts": "Борги", "Owed to me": "Мені винні", "I owe": "Я винен", "+ Add debt": "+ Додати борг", "Settled": "Повернені", "No debts in this filter.": "У цьому фільтрі боргів немає.", "No debts. Add who owes you or whom you owe.": "Боргів немає. Додайте, хто винен вам або кому винні ви.", "Owes you": "Винен вам", "You owe": "Ви винні", "Due {x}": "Повернути до {x}", "Returned {x} of {y}": "Повернуто {x} з {y}", "Debt": "Борг", "New debt": "Новий борг", "They owe me": "Мені винні", "Who": "Хто", "e.g. Oleh": "Напр., Олег", "Amount": "Сума", "Return by": "Повернути до", "On the due date": "У день повернення", "3 days before": "За 3 дні", "1 week before": "За тиждень", "Returned": "Повернуто", "Record a payment": "Записати повернення", "Mark as settled": "Позначити поверненим", "Reopen": "Відкрити знову", "Moved to Settled": "Перенесено в повернені", "Debt settled 🎉": "Борг повернено 🎉", "Payment recorded · {x} left": "Повернення записано · лишилось {x}", "Payment": "Повернення", "{p} returns {x}": "{p} повертає {x}", "Return {x} to {p}": "Повернути {x} — {p}", "Enter who": "Вкажіть, хто", "Delete this debt?": "Видалити борг?", "You can spend per day": "Можна витрачати на день", "Left this month: {x} · {n}": "Залишок на місяць: {x} · ще {n}", "Add income in Cashflow to see your daily budget": "Додайте доходи в Кешфлоу, щоб бачити бюджет на день", "Tasks for today": "Справи на сьогодні", "+ Task": "+ Справа", "Coming up · 7 days": "Найближчі 7 днів", "Nothing planned for today 🎉": "На сьогодні нічого не заплановано 🎉", "No habits scheduled for today": "На сьогодні звичок немає", "Add a habit": "+ Додати звичку", "Nothing in the next 7 days": "На найближчі 7 днів нічого немає", "Today: {x} of {n} done": "Сьогодні: {x} з {n}", "Build habits one day at a time": "Формуйте звички день за днем", "No habits yet. Tap “+” and pick one: sport, water, reading or no sugar.": "Звичок ще немає. Натисніть «+» і виберіть: спорт, вода, читання чи без цукру.", "Start your streak today": "Почніть серію сьогодні", "Rest day today": "Сьогодні вихідний", "{x} done · 🔥 {n}": "{x} — виконано · 🔥 {n}", "{x} of {n} today": "сьогодні {x} з {n}", "Habit": "Звичка", "New habit": "Нова звичка", "Quick start": "Швидкий старт", "e.g. Morning run": "Напр., ранкова пробіжка", "Icon": "Іконка", "Times per day": "Разів на день", "Days": "Дні", "Current streak": "Поточна серія", "Best streak": "Найкраща серія", "Delete habit": "Видалити звичку", "Delete this habit?": "Видалити звичку?", "Choose at least one day": "Виберіть хоча б один день", "Sport": "Спорт", "Water": "Вода", "Reading": "Читання", "No sugar": "Без цукру", "Sport, water, reading…": "Спорт, вода, читання…", "best 🔥 {n}": "рекорд 🔥 {n}", "{x}/day": "{x}/день", "habits {x}/{n}": "звички {x}/{n}"};
 let LANG='en';
 try{LANG=(JSON.parse(localStorage.getItem('organizer.v2')||'{}').settings||{}).lang==='uk'?'uk':'en'}catch(e){}
 function tr(s,v){let o=LANG==='uk'&&UK[s]!=null?UK[s]:s;if(v)for(const k in v)o=o.split('{'+k+'}').join(v[k]);return o}
@@ -494,10 +568,10 @@ const fmUsd=v=>{const a=Math.abs(Math.round(v*100)/100);return (v<0?'−':'')+'$
 const num=s=>Math.round(parseFloat(String(s).replace(/\s/g,'').replace(',','.'))*100)/100;
 const USER_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
 
-let db={events:[],life:{income:[],fixed:[]},plan:[],notes:[],wish:[],goals:[],security:{},savings:{start:0,tops:[]},profile:{first:'',last:'',goal:'',photo:''},settings:{font:120,theme:'system',incog:false}};
+let db={events:[],life:{income:[],fixed:[]},plan:[],notes:[],wish:[],goals:[],debts:[],habits:[],security:{},savings:{start:0,tops:[]},profile:{first:'',last:'',goal:'',photo:''},settings:{font:120,theme:'system',incog:false}};
 try{
   const raw=localStorage.getItem(KEY);
-  if(raw){const d=JSON.parse(raw);db=Object.assign(db,d);db.profile=Object.assign({first:'',last:'',goal:'',photo:''},d.profile);db.settings=Object.assign({font:120,theme:'system',incog:false},d.settings);db.savings=Object.assign({start:0,tops:[]},d.savings);if(!Array.isArray(db.wish))db.wish=[];if(!Array.isArray(db.goals))db.goals=[];if(!db.security)db.security={}}
+  if(raw){const d=JSON.parse(raw);db=Object.assign(db,d);db.profile=Object.assign({first:'',last:'',goal:'',photo:''},d.profile);db.settings=Object.assign({font:120,theme:'system',incog:false},d.settings);db.savings=Object.assign({start:0,tops:[]},d.savings);if(!Array.isArray(db.wish))db.wish=[];if(!Array.isArray(db.goals))db.goals=[];if(!Array.isArray(db.debts))db.debts=[];if(!Array.isArray(db.habits))db.habits=[];if(!db.security)db.security={}}
   else{const o=localStorage.getItem(OLD);if(o){const d=JSON.parse(o);
     db.events=(d.events||[]).map(e=>Object.assign({done:false},e));db.notes=d.notes||[];
     db.plan=(d.tx||[]).filter(t=>t.type==='exp').map(t=>({id:t.id,month:t.date.slice(0,7),name:t.note||t.cat,amount:t.amount,cat:'Other',date:t.date}));}}
@@ -536,11 +610,12 @@ function closeSheet(){if(onClose){const f=onClose;onClose=null;f()}$('#scrim').c
 $('#scrim').addEventListener('click',closeSheet);
 
 /* ---------- navigation (Home menu, hash-based so the iPhone back swipe works) ---------- */
-const TT={home:'Home',tasks:'To Do Tasks',cash:'Cashflow',notes:'Notes',wish:'Wishlist',goals:'Goals'};
+const TT={home:'Home',tasks:'To Do Tasks',cash:'Cashflow',notes:'Notes',wish:'Wishlist',goals:'Goals',today:'Today',habits:'Habits'};
 function show(v){
   if(!TT[v])v='home';view=v;
   $$('.view').forEach(s=>s.classList.toggle('on',s.id===v));
-  $('#ttl').textContent=TT[v];$('#backBtn').hidden=v==='home';$('#incBtn').hidden=!(v==='cash'||v==='wish'||v==='goals');
+  $('#ttl').textContent=TT[v];$('#backBtn').hidden=v==='home';$('#incBtn').hidden=!(v==='cash'||v==='wish'||v==='goals'||v==='today');
+  if(v==='today')renderToday();if(v==='habits')renderHabits();
   updFab();window.scrollTo(0,0);
   if(v==='home')renderHome();
 }
@@ -551,7 +626,7 @@ $$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
 $('#backBtn').addEventListener('click',()=>go('home'));
 if(location.hash)history.replaceState(null,'',location.pathname+location.search);
 
-function updFab(){$('#fab').hidden=view==='home'||(view==='cash'&&cashPane==='lifePane')}
+function updFab(){$('#fab').hidden=view==='home'||view==='today'||(view==='cash'&&cashPane==='lifePane')}
 /* incognito */
 const EYE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 const EYE_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2M3 3l18 18"/></svg>';
@@ -562,7 +637,7 @@ function seg(id,cb){$(id).addEventListener('click',e=>{const b=e.target.closest(
 seg('#taskSeg',b=>{taskPane=b.dataset.p;$$('#tasks .pane').forEach(p=>p.classList.toggle('on',p.id===taskPane));renderTasks()});
 seg('#doneSeg',b=>{doneView=b.dataset.v;renderTaskList()});
 seg('#cashSeg',b=>{cashPane=b.dataset.p;$$('#cash .pane').forEach(p=>p.classList.toggle('on',p.id===cashPane));updFab();renderCash()});
-$('#fab').addEventListener('click',()=>{if(view==='tasks')eventForm();else if(view==='cash'){cashPane==='savePane'?topForm():planForm()}else if(view==='notes')noteForm();else if(view==='wish')wishForm();else if(view==='goals')goalForm()});
+$('#fab').addEventListener('click',()=>{if(view==='tasks')eventForm();else if(view==='cash'){cashPane==='savePane'?(saveSub==='debt'?debtForm():topForm()):planForm()}else if(view==='habits')habitForm();else if(view==='notes')noteForm();else if(view==='wish')wishForm();else if(view==='goals')goalForm()});
 
 /* ---------- HOME / PROFILE ---------- */
 function avaHtml(p){
@@ -582,6 +657,11 @@ function renderHome(){
   $('#sumCash').innerHTML=(db.life.income.length||db.plan.length)?tr('This month: {x} left',{x:'<span class="num">'+esc(fm(bal))+'</span>'}):esc(tr('Set up your income and expenses'));
   const gs=db.goals.filter(g=>goalSaved(g)<g.target).sort((a,b)=>(a.deadline||'9999').localeCompare(b.deadline||'9999'));
   $('#sumGoals').innerHTML=db.goals.length?plural(db.goals.length,'goal','goals','ціль','цілі','цілей')+(gs.length?' · '+esc(gs[0].name)+' '+goalPct(gs[0])+'%':' · '+tr('all reached')):esc(tr('Set a goal and track your progress'));
+  {const td=db.events.filter(e=>!e.done&&e.date<=t).length,now=new Date(),hs=db.habits.filter(h=>hSched(h,now)),hd=hs.filter(h=>hDone(h,t)).length,parts=[plural(td,'task','tasks','справа','справи','справ')];
+   if(hs.length)parts.push(tr('habits {x}/{n}',{x:hd,n:hs.length}));
+   if(db.life.income.length)parts.push(tr('{x}/day',{x:'<span class="num">'+esc(fm(dayBudget().per))+'</span>'}));
+   $('#sumToday').innerHTML=parts.join(' · ');
+   $('#sumHabits').innerHTML=db.habits.length?esc(tr('Today: {x} of {n} done',{x:hd,n:hs.length})):esc(tr('Sport, water, reading…'));}
   $('#sumWish').innerHTML=db.wish.length?plural(db.wish.length,'wish','wishes','бажання','бажання','бажань')+' · <span class="num">'+esc(fm(sumOf(db.wish)))+'</span>':esc(tr('Add the things you dream about'));
   $('#sumNotes').textContent=db.notes.length?plural(db.notes.length,'note','notes','нотатка','нотатки','нотаток'):tr('No notes yet');
 }
@@ -689,7 +769,7 @@ function renderTaskList(){
   }
   $('#taskList').innerHTML=h;
 }
-function renderTasks(){renderCal();renderTaskList()}
+function renderTasks(){renderCal();renderTaskList();if(view==='today')renderToday()}
 $('#prioChips').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;prioF=b.dataset.f;$$('#prioChips button').forEach(x=>x.classList.toggle('on',x===b));renderTaskList()});
 $('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){sel=b.dataset.d;renderCal()}});
 $('#mPrev').addEventListener('click',()=>{calM.setMonth(calM.getMonth()-1);renderCal()});
@@ -761,6 +841,13 @@ function checkReminders(silent){
     const start=t+Number(e.remind)*60000;
     if(!silent&&now-start<6*3600000)notify(e.title,(e.time?e.time+', ':'')+dayLabel(e.date));
   }
+  for(const d of db.debts){
+    if(!dOpen(d)||!d.due||d.remind==='none')continue;
+    const due=parseYmd(d.due);due.setHours(9,0,0,0);const t=due.getTime()-Number(d.remind)*60000;
+    if(t>now){if(d.fired){d.fired=false;ch=true}continue}
+    if(d.fired)continue;d.fired=true;ch=true;
+    if(!silent&&now-due.getTime()<24*3600000)notify(debtTitle(d),tr('Due {x}',{x:dayLabel(d.due)}));
+  }
   if(ch)save();
 }
 function askNotify(){
@@ -820,7 +907,7 @@ function renderSavings(){
   $('#sMonth').className='big num '+(mon<0?'exp':'inc');
   $('#topList').innerHTML=tops.length?tops.map(t=>`<button class="card line" data-top="${esc(t.id)}"><span class="sp"><b>${t.amount<0?'Withdrawal':'Top-up'}</b><div class="mute small">${esc(shortDate(t.date)+' '+t.date.slice(0,4))}${t.note?' · '+esc(t.note):''}</div></span><span class="v ${t.amount<0?'exp':'inc'}">${t.amount<0?'':'+'}${fmUsd(t.amount)}</span></button>`).join(''):'<div class="empty">Every time you put money aside, add a top-up here.</div>';
 }
-function renderCash(){renderLife();renderMonth();renderSavings()}
+function renderCash(){renderLife();renderMonth();renderSavings();renderDebts()}
 $('#sStartBtn').addEventListener('click',()=>{
   openSheet(`<h3>Savings you have now</h3><p class="hint">How much you have saved before you started tracking top-ups.</p>
   <label for="svA">Amount, $</label><input class="f big-amt" id="svA" inputmode="decimal" placeholder="0" value="${db.savings.start||''}">
@@ -893,6 +980,7 @@ $('#cash').addEventListener('click',e=>{
   if(b=e.target.closest('[data-inc]'))lifeForm('income',db.life.income.find(x=>x.id===b.dataset.inc));
   else if(b=e.target.closest('[data-fix]'))lifeForm('fixed',db.life.fixed.find(x=>x.id===b.dataset.fix));
   else if(b=e.target.closest('[data-plan]'))planForm(db.plan.find(x=>x.id===b.dataset.plan));
+  else if(b=e.target.closest('[data-debt]'))debtForm(db.debts.find(x=>x.id===b.dataset.debt));
   else if(b=e.target.closest('[data-top]'))topForm(db.savings.tops.find(x=>x.id===b.dataset.top));
 });
 function lifeForm(kind,item){
@@ -1010,6 +1098,184 @@ function goalAddForm(g){
   setTimeout(()=>$('#gaA').focus(),250);
 }
 
+/* ---------- DEBTS ---------- */
+let saveSub='sav',debtF='all';
+const DREM={none:'No reminder',0:'On the due date',1440:'1 day before',4320:'3 days before',10080:'1 week before'};
+const dPaid=d=>sumOf(d.pays||[]);
+const dLeft=d=>Math.max(0,Math.round((d.amount-dPaid(d))*100)/100);
+const dOpen=d=>!d.settled&&dLeft(d)>0;
+const dfm=(d,v)=>d.cur==='USD'?fmUsd(v):fm(v);
+const debtTitle=d=>d.dir==='in'?tr('{p} returns {x}',{p:d.person,x:dfm(d,dLeft(d))}):tr('Return {x} to {p}',{p:d.person,x:dfm(d,dLeft(d))});
+function curTotals(list){const u=sumOf(list.filter(x=>x.cur!=='USD').map(x=>({amount:dLeft(x)}))),us=sumOf(list.filter(x=>x.cur==='USD').map(x=>({amount:dLeft(x)})));
+  const a=[];if(u||!us)a.push(fm(u));if(us)a.push(fmUsd(us));return a.join(' · ')}
+function debtItem(d){
+  const open=dOpen(d),late=open&&d.due&&d.due<today(),paid=dPaid(d);
+  const when=d.due?(late?`<span class="exp">${esc(tr('Overdue'))} · ${esc(shortDate(d.due))}</span>`:esc(tr('Due {x}',{x:shortDate(d.due)}))):'';
+  return `<button class="card line" data-debt="${esc(d.id)}"><span class="sp"><b translate="no">${esc(d.person)}</b><div class="mute small">${esc(tr(d.dir==='in'?'Owes you':'You owe'))}${when?' · '+when:''}${d.note?' · <span translate="no">'+esc(d.note)+'</span>':''}</div>${paid>0&&open?`<div class="dprog"><span style="width:${Math.min(100,paid/d.amount*100)}%"></span></div><div class="mute small num">${esc(tr('Returned {x} of {y}',{x:dfm(d,paid),y:dfm(d,d.amount)}))}</div>`:''}</span><span class="v ${open?(d.dir==='in'?'inc':'exp'):'mute'}">${dfm(d,open?dLeft(d):d.amount)}</span></button>`;
+}
+function renderDebts(){
+  const open=db.debts.filter(dOpen),done=db.debts.filter(d=>!dOpen(d));
+  $('#dOwed').textContent=curTotals(open.filter(d=>d.dir==='in'));
+  $('#dOwe').textContent=curTotals(open.filter(d=>d.dir==='out'));
+  const list=open.filter(d=>debtF==='all'||d.dir===debtF).sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'));
+  $('#debtList').innerHTML=list.length?list.map(debtItem).join(''):`<div class="empty">${esc(tr(open.length?'No debts in this filter.':'No debts. Add who owes you or whom you owe.'))}</div>`;
+  $('#debtDoneH').hidden=!done.length;
+  $('#debtDone').innerHTML=done.sort((a,b)=>(b.settledAt||0)-(a.settledAt||0)).map(debtItem).join('');
+}
+seg('#saveSeg',b=>{saveSub=b.dataset.s;$('#savSub').hidden=saveSub!=='sav';$('#debtSub').hidden=saveSub!=='debt'});
+$('#debtChips').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;debtF=b.dataset.f;$$('#debtChips button').forEach(x=>x.classList.toggle('on',x===b));renderDebts()});
+$('#addDebt').addEventListener('click',()=>debtForm());
+function debtsChanged(){save();renderDebts();renderHome();if(view==='today')renderToday()}
+function debtForm(d){
+  const it=d||{id:'',dir:'in',person:'',amount:'',cur:'UAH',due:'',remind:'1440',note:'',pays:[]};let dir=it.dir,cur=it.cur;
+  const pays=()=>[...(it.pays||[])].sort((a,b)=>b.date.localeCompare(a.date)).map(p=>`<div><span>${esc(shortDate(p.date)+' '+p.date.slice(0,4))}</span><span class="v inc">${dfm(it,p.amount)}</span><button data-pdel="${esc(p.id)}" aria-label="Delete entry">×</button></div>`).join('');
+  const open=d&&dOpen(d);
+  openSheet(`<h3>${esc(tr(d?'Debt':'New debt'))}</h3>
+  ${segHtml('dDir',[['in','They owe me'],['out','I owe']],dir)}
+  <label for="dP">Who</label><input class="f" id="dP" value="${esc(it.person)}" placeholder="e.g. Oleh">
+  <label>Currency</label>${segHtml('dCur',[['UAH','Hryvnia ₴'],['USD','Dollar $']],cur)}
+  <div class="two"><div><label for="dA">Amount</label><input class="f" id="dA" inputmode="decimal" placeholder="0" value="${it.amount===''?'':esc(it.amount)}"></div>
+  <div><label for="dD">Return by</label><input class="f" type="date" id="dD" value="${esc(it.due||'')}"></div></div>
+  <label for="dR">Reminder</label><select class="f" id="dR">${Object.entries(DREM).map(([k,v])=>`<option value="${k}"${String(it.remind)===k?' selected':''}>${v}</option>`).join('')}</select>
+  <label for="dN">Note</label><input class="f" id="dN" value="${esc(it.note||'')}" placeholder="Optional">
+  ${d&&(it.pays||[]).length?`<h4>Returned</h4><div class="hist" id="dPays">${pays()}</div>`:''}
+  <div class="acts"><button class="btn" id="dSave">Save</button><button class="btn ghost" id="dCancel">Cancel</button></div>
+  ${d?`<div class="acts">${open?'<button class="btn ghost" id="dPay">Record a payment</button><button class="btn ghost" id="dSettle">Mark as settled</button>':'<button class="btn ghost" id="dReopen">Reopen</button>'}</div>
+  <div class="acts">${open&&d.due?'<button class="btn ghost" id="dIcs">Add to iPhone Calendar</button>':''}<button class="btn danger" id="dDel">Delete</button></div>`:''}`);
+  $('#dDir').onclick=x=>{const b=x.target.closest('button');if(!b)return;dir=b.dataset.v;$$('#dDir button').forEach(y=>y.classList.toggle('on',y===b))};
+  $('#dCur').onclick=x=>{const b=x.target.closest('button');if(!b)return;cur=b.dataset.v;$$('#dCur button').forEach(y=>y.classList.toggle('on',y===b))};
+  if($('#dPays'))$('#dPays').onclick=x=>{const b=x.target.closest('[data-pdel]');if(!b||!ask('Delete this entry?'))return;d.pays=d.pays.filter(p=>p.id!==b.dataset.pdel);debtsChanged();$('#dPays').innerHTML=pays()};
+  $('#dCancel').onclick=closeSheet;
+  $('#dSave').onclick=()=>{
+    const person=$('#dP').value.trim(),amount=num($('#dA').value);
+    if(!person){$('#dP').focus();toast('Enter who');return}
+    if(!(amount>0)){$('#dA').focus();toast('Enter an amount above zero');return}
+    const n={dir,person,amount,cur,due:$('#dD').value,remind:$('#dR').value,note:$('#dN').value.trim(),fired:false};
+    if(d)Object.assign(d,n);else db.debts.push(Object.assign({id:uid(),pays:[],settled:false,created:Date.now()},n));
+    debtsChanged();closeSheet();checkReminders(true);
+  };
+  if(!d){setTimeout(()=>$('#dP').focus(),250);return}
+  if($('#dPay'))$('#dPay').onclick=()=>payForm(d);
+  if($('#dSettle'))$('#dSettle').onclick=()=>{d.settled=true;d.settledAt=Date.now();debtsChanged();closeSheet();toast('Moved to Settled')};
+  if($('#dReopen'))$('#dReopen').onclick=()=>{d.settled=false;if(dLeft(d)<=0)d.pays=[];d.fired=false;debtsChanged();closeSheet()};
+  if($('#dIcs'))$('#dIcs').onclick=()=>exportIcs({id:d.id,title:debtTitle(d),date:d.due,time:'09:00',remind:d.remind,note:d.note||'',repeat:'none'});
+  $('#dDel').onclick=()=>{if(!ask('Delete this debt?'))return;db.debts=db.debts.filter(x=>x.id!==d.id);debtsChanged();closeSheet()};
+}
+function payForm(d){
+  openSheet(`<h3>${esc(tr('Payment'))} · <span translate="no">${esc(d.person)}</span></h3>
+  <label for="pyA">${esc(tr(d.cur==='USD'?'Amount, $':'Amount, ₴'))}</label><input class="f big-amt" id="pyA" inputmode="decimal" value="${dLeft(d)}">
+  <label for="pyD">Date</label><input class="f" type="date" id="pyD" value="${today()}">
+  <div class="acts"><button class="btn" id="pySave">Save</button><button class="btn ghost" id="pyCancel">Cancel</button></div>`);
+  $('#pyCancel').onclick=()=>debtForm(d);
+  $('#pySave').onclick=()=>{const a=num($('#pyA').value);if(!(a>0)){$('#pyA').focus();toast('Enter an amount above zero');return}
+    (d.pays=d.pays||[]).push({id:uid(),amount:Math.min(a,dLeft(d)),date:$('#pyD').value||today()});
+    if(dLeft(d)<=0){d.settled=true;d.settledAt=Date.now();toast('Debt settled 🎉')}else toast(tr('Payment recorded · {x} left',{x:dfm(d,dLeft(d))}));
+    debtsChanged();closeSheet()};
+  setTimeout(()=>$('#pyA').select(),250);
+}
+
+/* ---------- HABITS ---------- */
+const HICONS=['🏃','💧','📖','🍬','🧘','💪','🥗','😴','🚭','💊','🦷','✍️','🎸','🧠','🚶','💰','🧹','📵'];
+const PRESETS=[{name:'Sport',icon:'🏃',target:1},{name:'Water',icon:'💧',target:8},{name:'Reading',icon:'📖',target:1},{name:'No sugar',icon:'🍬',target:1}];
+const ALLD=[0,1,2,3,4,5,6],DOW=[1,2,3,4,5,6,0];
+const hT=h=>h.target||1;
+const hCnt=(h,ds)=>(h.log&&h.log[ds])||0;
+const hDone=(h,ds)=>hCnt(h,ds)>=hT(h);
+const hSched=(h,d)=>(h.days&&h.days.length?h.days:ALLD).includes(d.getDay());
+function hStreak(h){const d=new Date();d.setHours(12,0,0,0);const start=h.start||today();let s=0;
+  if(hSched(h,d)&&!hDone(h,ymd(d)))d.setDate(d.getDate()-1);
+  let guard=0;while(ymd(d)>=start&&guard++<3700){if(hSched(h,d)){if(hDone(h,ymd(d)))s++;else break}d.setDate(d.getDate()-1)}
+  return s}
+function hBest(h){const d=parseYmd(h.start||today());d.setHours(12);const end=today();let best=0,cur=0,guard=0;
+  while(ymd(d)<=end&&guard++<3700){const ds=ymd(d);if(hSched(h,d)){if(hDone(h,ds)){cur++;best=Math.max(best,cur)}else if(ds<end)cur=0}d.setDate(d.getDate()+1)}return best}
+function hMonth(h){const n=new Date(),d=new Date(n.getFullYear(),n.getMonth(),1,12),t=today();let a=0,b=0;
+  while(ymd(d)<=t){if(ymd(d)>=(h.start||t)&&hSched(h,d)){b++;if(hDone(h,ymd(d)))a++}d.setDate(d.getDate()+1)}return a+'/'+b}
+function habitCard(h){
+  const t=today(),c=hCnt(h,t),T=hT(h),done=c>=T,sch=hSched(h,new Date()),st=hStreak(h);
+  let week='';const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-6);
+  for(let i=0;i<7;i++){const ds=ymd(d),sc=hSched(h,d);week+=`<span class="${ds===t?'td':''}">${esc(WD[(d.getDay()+6)%7])}<i class="${!sc?'off':hDone(h,ds)?'ok':''}"></i></span>`;d.setDate(d.getDate()+1)}
+  const parts=[];if(st)parts.push('🔥 '+plural(st,'day in a row','days in a row','день поспіль','дні поспіль','днів поспіль'));
+  if(T>1&&(c>0||st))parts.push(tr('{x} of {n} today',{x:c,n:T}));
+  if(!parts.length)parts.push(tr(sch?'Start your streak today':'Rest day today')+(T>1?' · '+tr('{x} of {n} today',{x:c,n:T}):''));
+  const sub=parts.join(' · ');
+  return `<div class="card habit"><div class="hrow"><span class="hic">${esc(h.icon||'✅')}</span>
+  <button class="hb" data-habit="${esc(h.id)}"><b translate="no">${esc(h.name)}</b><span class="mute small">${esc(sub)}</span></button>
+  <button class="hchk${done?' on':''}" data-hchk="${esc(h.id)}" aria-label="${esc(tr('Mark as done'))}">${T>1&&!done?esc(c+'/'+T):CHK}</button></div>
+  <div class="week">${week}</div></div>`;
+}
+function renderHabits(){
+  const now=new Date(),t=today(),sch=db.habits.filter(h=>hSched(h,now)),dn=sch.filter(h=>hDone(h,t)).length;
+  $('#hSumTx').textContent=db.habits.length?tr('Today: {x} of {n} done',{x:dn,n:sch.length}):tr('Build habits one day at a time');
+  const best=db.habits.reduce((m,h)=>Math.max(m,hStreak(h)),0);
+  $('#hBestTx').textContent=best?tr('best 🔥 {n}',{n:best}):'';
+  $('#habitList').innerHTML=db.habits.length?[...db.habits].sort((a,b)=>a.ts-b.ts).map(habitCard).join(''):`<div class="empty">${esc(tr('No habits yet. Tap “+” and pick one: sport, water, reading or no sugar.'))}</div>`;
+}
+function habitsChanged(){save();renderHabits();renderHome();if(view==='today')renderToday()}
+function hTap(id){
+  const h=db.habits.find(x=>x.id===id);if(!h)return;const t=today(),c=hCnt(h,t),T=hT(h);h.log=h.log||{};
+  h.log[t]=c>=T?0:c+1;if(!h.log[t])delete h.log[t];habitsChanged();
+  if(c<T&&hDone(h,t))toast(tr('{x} done · 🔥 {n}',{x:h.name,n:hStreak(h)}));
+}
+function habitForm(h){
+  const it=h||{id:'',name:'',icon:'🏃',target:1,days:ALLD};let icon=it.icon,days=[...(it.days&&it.days.length?it.days:ALLD)];
+  openSheet(`<h3>${esc(tr(h?'Habit':'New habit'))}</h3>
+  ${h?'':`<label>Quick start</label><div class="presets" id="hPre">${PRESETS.map((p,i)=>`<button data-i="${i}">${p.icon} ${esc(tr(p.name))}</button>`).join('')}</div>`}
+  <label for="hN">Habit</label><input class="f" id="hN" value="${esc(it.name)}" placeholder="e.g. Morning run">
+  <label>Icon</label><div class="icons" id="hIc">${HICONS.map(x=>`<button data-ic="${x}" class="${x===icon?'on':''}">${x}</button>`).join('')}</div>
+  <label for="hTg">Times per day</label><input class="f" id="hTg" inputmode="numeric" value="${it.target||1}">
+  <label>Days</label><div class="dows" id="hDays">${DOW.map(k=>`<button data-k="${k}" class="${days.includes(k)?'on':''}">${esc(WD[(k+6)%7])}</button>`).join('')}</div>
+  ${h?`<div class="sum" style="margin-top:1rem"><div class="card"><span class="mute small">Current streak</span><b>${hStreak(h)}</b></div><div class="card"><span class="mute small">Best streak</span><b>${hBest(h)}</b></div><div class="card"><span class="mute small">This month</span><b>${hMonth(h)}</b></div></div>`:''}
+  <div class="acts"><button class="btn" id="hSave">Save</button><button class="btn ghost" id="hCancel">Cancel</button></div>
+  ${h?'<div class="acts"><button class="btn danger" id="hDel">Delete habit</button></div>':''}`);
+  const pickIcon=x=>{icon=x;$$('#hIc button').forEach(b=>b.classList.toggle('on',b.dataset.ic===x))};
+  if($('#hPre'))$('#hPre').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const p=PRESETS[b.dataset.i];$('#hN').value=tr(p.name);$('#hTg').value=p.target;pickIcon(p.icon)};
+  $('#hIc').onclick=e=>{const b=e.target.closest('[data-ic]');if(b)pickIcon(b.dataset.ic)};
+  $('#hDays').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=Number(b.dataset.k);days=days.includes(k)?days.filter(x=>x!==k):[...days,k];b.classList.toggle('on',days.includes(k))};
+  $('#hCancel').onclick=closeSheet;
+  $('#hSave').onclick=()=>{
+    const name=$('#hN').value.trim(),target=Math.max(1,Math.min(99,parseInt($('#hTg').value,10)||1));
+    if(!name){$('#hN').focus();toast('Enter a name');return}
+    if(!days.length){toast('Choose at least one day');return}
+    if(h)Object.assign(h,{name,icon,target,days});else db.habits.push({id:uid(),name,icon,target,days,log:{},start:today(),ts:Date.now()});
+    habitsChanged();closeSheet();
+  };
+  if(h)$('#hDel').onclick=()=>{if(!ask('Delete this habit?'))return;db.habits=db.habits.filter(x=>x.id!==h.id);habitsChanged();closeSheet()};
+}
+$('#habitList').addEventListener('click',e=>{let b;if(b=e.target.closest('[data-hchk]'))hTap(b.dataset.hchk);else if(b=e.target.closest('[data-habit]'))habitForm(db.habits.find(x=>x.id===b.dataset.habit))});
+
+/* ---------- TODAY ---------- */
+function dayBudget(){const now=new Date(),k=mKey(now),left=sumOf(db.life.income)-sumOf(db.life.fixed)-sumOf(db.plan.filter(x=>x.month===k));
+  const dl=new Date(now.getFullYear(),now.getMonth()+1,0).getDate()-now.getDate()+1;return {left,days:dl,per:Math.floor(Math.max(0,left)/dl)}}
+function renderToday(){
+  const t=today(),now=new Date();
+  $('#tdDate').textContent=dayLabel(t);
+  if(db.life.income.length){const b=dayBudget();$('#tdPer').textContent=fm(b.per);
+    $('#tdLeft').innerHTML=tr('Left this month: {x} · {n}',{x:'<span class="num">'+esc(fm(b.left))+'</span>',n:esc(plural(b.days,'day left','days left','день','дні','днів'))})}
+  else{$('#tdPer').textContent='—';$('#tdLeft').textContent=tr('Add income in Cashflow to see your daily budget')}
+  const tl=db.events.filter(e=>!e.done&&e.date<=t).sort(evSort);
+  $('#tdTasks').innerHTML=tl.length?tl.map(e=>taskItem(e,e.date<t)).join(''):`<div class="empty">${esc(tr('Nothing planned for today 🎉'))}</div>`;
+  const hs=db.habits.filter(h=>hSched(h,now));
+  $('#tdHabits').innerHTML=hs.length?hs.map(habitCard).join(''):db.habits.length?`<div class="empty">${esc(tr('No habits scheduled for today'))}</div>`:`<button class="addrow" data-goto="habits">${esc(tr('Add a habit'))}</button>`;
+  const lim=new Date();lim.setDate(lim.getDate()+7);const L=ymd(lim);const soon=[];
+  db.events.filter(e=>!e.done&&e.date>t&&e.date<=L).forEach(e=>soon.push({date:e.date,html:`<button class="card soon" data-ev="${esc(e.id)}"><span class="d">${esc(shortDate(e.date))}${e.time?'<br>'+esc(e.time):''}</span><span class="sp" translate="no">${esc(e.title)}</span></button>`}));
+  db.debts.filter(d=>dOpen(d)&&d.due&&d.due<=L).forEach(d=>soon.push({date:d.due,html:`<button class="card soon" data-debt="${esc(d.id)}"><span class="d${d.due<t?' exp':''}">${esc(d.due<t?tr('Overdue'):shortDate(d.due))}</span><span class="sp ${d.dir==='in'?'inc':'exp'}" translate="no"><span class="num">${esc(debtTitle(d))}</span></span></button>`}));
+  soon.sort((a,b)=>a.date.localeCompare(b.date));
+  $('#tdSoon').innerHTML=soon.length?soon.map(x=>x.html).join(''):`<div class="empty">${esc(tr('Nothing in the next 7 days'))}</div>`;
+  const gs=db.goals.filter(g=>goalSaved(g)<g.target).sort((a,b)=>(a.deadline||'9999').localeCompare(b.deadline||'9999'));
+  $('#tdGoalWrap').hidden=!gs.length;
+  if(gs.length){const g=gs[0],pct=goalPct(g);$('#tdGoal').innerHTML=`<button class="card tgoal" data-goto="goals"><b translate="no">${esc(g.name)}</b><div class="pbar"><span style="width:${pct}%"></span></div><div class="row" style="display:flex;justify-content:space-between;gap:.5rem"><span><b class="num">${gfm(g,goalSaved(g))}</b> <span class="mute">${esc(tr('of'))}</span> <span class="num">${gfm(g,g.target)}</span></span><span class="mute">${pct}%</span></div></button>`}
+}
+$('#tdMoney').addEventListener('click',()=>go('cash'));
+$('#tdAddTask').addEventListener('click',()=>{sel=today();eventForm()});
+$('#today').addEventListener('click',e=>{let b;
+  if(b=e.target.closest('[data-chk]')){const ev=db.events.find(x=>x.id===b.dataset.chk);if(ev)toggleDone(ev);renderHome()}
+  else if(b=e.target.closest('[data-ev]'))eventForm(db.events.find(x=>x.id===b.dataset.ev));
+  else if(b=e.target.closest('[data-hchk]'))hTap(b.dataset.hchk);
+  else if(b=e.target.closest('[data-habit]'))habitForm(db.habits.find(x=>x.id===b.dataset.habit));
+  else if(b=e.target.closest('[data-debt]'))debtForm(db.debts.find(x=>x.id===b.dataset.debt));
+  else if(b=e.target.closest('[data-goto]'))go(b.dataset.goto);
+});
+
 /* ---------- NOTES ---------- */
 function renderNotes(){
   const q=$('#q').value.trim().toLowerCase();
@@ -1119,7 +1385,7 @@ function settingsSheet(){
   <h4>Backup</h4>
   <div class="card"><p class="mute small" style="margin:0 0 .625rem">All data lives only on this phone. Save a copy to Files from time to time so nothing gets lost.</p>
   <div class="acts" style="margin-top:0"><button class="btn ghost" id="sExp">Save backup</button><label class="btn ghost filebtn">Restore<input type="file" id="sImp" accept=".json,application/json" hidden></label></div></div>
-  <p class="mute small">${tr('Tasks')}: ${db.events.length} · ${tr('Income items')}: ${db.life.income.length} · ${tr('Must-pay')}: ${db.life.fixed.length} · ${tr('Planned expenses ').trim()}: ${db.plan.length} · ${tr('Savings entries')}: ${db.savings.tops.length} · ${tr('Goals')}: ${db.goals.length} · ${tr('Wishes')}: ${db.wish.length} · ${tr('Notes')}: ${db.notes.length}<br>${tr('Version')} ${APP_VERSION}</p>
+  <p class="mute small">${tr('Tasks')}: ${db.events.length} · ${tr('Income items')}: ${db.life.income.length} · ${tr('Must-pay')}: ${db.life.fixed.length} · ${tr('Planned expenses ').trim()}: ${db.plan.length} · ${tr('Savings entries')}: ${db.savings.tops.length} · ${tr('Goals')}: ${db.goals.length} · ${tr('Debts')}: ${db.debts.length} · ${tr('Habits')}: ${db.habits.length} · ${tr('Wishes')}: ${db.wish.length} · ${tr('Notes')}: ${db.notes.length}<br>${tr('Version')} ${APP_VERSION}</p>
   <div class="acts"><button class="btn ghost" id="sIntro">Show start screen</button><button class="btn" id="sClose">Close</button></div>`);
   const pick=(id,key,conv)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
     $$(id+' button').forEach(x=>x.classList.toggle('on',x===b));db.settings[key]=conv(b.dataset.v);save();applyLook()});
@@ -1138,7 +1404,7 @@ function settingsSheet(){
     r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.events)||!Array.isArray(d.notes))throw 0;
       if(!ask('Replace current data with the backup?'))return;
       db={events:d.events.map(x=>Object.assign({done:false},x)),life:d.life&&Array.isArray(d.life.income)?d.life:{income:[],fixed:[]},plan:Array.isArray(d.plan)?d.plan:[],notes:d.notes,
-        wish:Array.isArray(d.wish)?d.wish:[],goals:Array.isArray(d.goals)?d.goals:[],security:db.security,savings:Object.assign({start:0,tops:[]},d.savings),
+        wish:Array.isArray(d.wish)?d.wish:[],goals:Array.isArray(d.goals)?d.goals:[],debts:Array.isArray(d.debts)?d.debts:[],habits:Array.isArray(d.habits)?d.habits:[],security:db.security,savings:Object.assign({start:0,tops:[]},d.savings),
         profile:Object.assign({first:'',last:'',goal:'',photo:''},d.profile),settings:Object.assign({font:120,theme:'system',incog:false},d.settings,{lang:LANG})};
       save();applyLook();applyIncog();closeSheet();renderAll();toast('Data restored')}catch(err){toast('This does not look like a backup file')}};
     r.readAsText(f)};
@@ -1152,7 +1418,7 @@ function setLang(l){
   trTree(document.body);applyIncog();renderAll();$('#ttl').textContent=TT[view];
 }
 $('#langBtn').addEventListener('click',()=>setLang(LANG==='uk'?'en':'uk'));
-function renderAll(){renderHome();renderTasks();renderCash();renderNotes();renderWish();renderGoals()}
+function renderAll(){renderHome();renderTasks();renderCash();renderNotes();renderWish();renderGoals();renderHabits();renderToday()}
 setLang(LANG);
 setInterval(()=>{checkReminders(false);renderTasks();if(view==='home')renderHome()},20000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('#lock').hidden){checkReminders(false);renderTasks();renderHome()}});
